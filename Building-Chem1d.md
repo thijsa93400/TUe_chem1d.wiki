@@ -1,9 +1,8 @@
-= Building chem1d from source =
+# Building CHEM1D from source
 
-[[TOC(heading=Chem1dGuide, depth=1, Chem1dGuide, Chem1d, Chem1dInstallManual, Chem1dBuild, Chem1dCygwinPackageList, Chem1dUserManual, Chem1dReferenceManual, DeveloperWorkFlow, DeveloperSubversion, DeveloperBuildBot, DeveloperEclipse, DeveloperVisualStudio, Chem1dFaq)]]
-
-This page describes how to build [wiki:Chem1d Chem1d] from the source files provided in the [https://tfe-ct-svn.wtb.tue.nl/browser Subversion repository]. This description is made for Microsoft Windows and for Ubuntu Linux. For both operating systems starting from revision [149] CMake is used in combination with the GNU Compiler Collection (GCC). Older revision use the GNU toolchain and their build process is described in [wiki:Chem1dBuildOld Chem1dBuildOld].
-
+This page describes how to build [CHEM1D](Home) from the source files provided in the [GitLab](https://gitlab.tue.nl/van-oijen/chem1d/) repository. 
+This description is made for Microsoft Windows and for Ubuntu Linux. 
+For both operating systems [CMake](https://cmake.org/) is used in combination with the [GNU Compiler Collection (GCC)](https://gcc.gnu.org/) to build the source code. 
 [[TOC(inline, heading=Building chem1d from source)]]
 
 == Microsoft Windows ==
