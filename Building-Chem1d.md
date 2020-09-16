@@ -16,7 +16,7 @@ To be able to install Chem1d first the toolchain for a Fortran build has to be s
 The first step is [git](https://en.wikipedia.org/wiki/Git), git can be downloaded [here](https://git-scm.com/downloads).
 If you are not afraid for the dreaded black box called [command prompt](https://en.wikipedia.org/wiki/Cmd.exe) (or more recently the blue [PowerShell](https://en.wikipedia.org/wiki/PowerShell)) you can use git as is.
 Since you are using windows this is likely not the case, a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
-[Github Desktop](https://desktop.github.com/) is from GitHub it is free, has many features and above all looks nice.
+[Github Desktop](https://desktop.github.com/) is from GitHub, it is free, has many features and above all looks nice.
 Instruction for graphical interfaces are dependt on the interface used, so they will not be provided in detail here.
 
 The second requirement in the toolchain is [CMake](http://cmake.org).
