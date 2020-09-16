@@ -18,5 +18,7 @@ The modified Newton solver is dedicated to deal with the very stiff system arisi
 
 Chem1d is used intensively in the research performed at the Eindhoven University of Technology.
 Especially, in studies on flamelet-based reduction methods like FGM, it plays a central role.
-Since several years, a license to use the code is offered. 
+Since several years, a license to use the code is offered.
 Currently, CHEM1D is used by almost twenty academic and industrial research groups within Europe.
+
+You can find how to build Chem1d from source [here](Installing-Chem1d)

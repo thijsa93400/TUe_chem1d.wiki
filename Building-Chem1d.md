@@ -15,7 +15,7 @@ If you use WSL you instruction will be identical to the instructions for Linux, 
 To be able to install Chem1d first the toolchain for a Fortran build has to be set up.
 The first step is [git](https://en.wikipedia.org/wiki/Git), git can be downloaded [here](https://git-scm.com/downloads).
 If you are not afraid for the dreaded black box called [command prompt](https://en.wikipedia.org/wiki/Cmd.exe) (or more recently the blue [PowerShell](https://en.wikipedia.org/wiki/PowerShell)) you can use git as is.
-Since you are using windows this is likely not the case (install Chem1d will require a terminal at some stage), a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
+Since you are using windows this is likely not the case, a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
 [Github Desktop](https://desktop.github.com/) is from GitHub it is free, has many features and above all looks nice.
 Instruction for graphical interfaces are dependt on the interface used, so they will not be provided in detail here.
 
@@ -29,25 +29,23 @@ To get everything functioning properly the Path environmental variable has to be
 
 ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/path1.png)]] ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/path2.png)]]||
 
-=== Building chem1d ===
+### Building chem1d
+The first step is to clone the chem1d source to your local machine.
+Somewhere in the GUI (image will be added soon) there will be an option to clone a repository, press it.
+Chose clone from URL and insert the following URL:
+'''
+https://gitlab.tue.nl/van-oijen/chem1d.git
+'''
+Then chose a path of your choosing where the repository will be cloned to.
 
-To build chem1d a terminal is necessary. In Windows XP one can open a terminal by opening the Windows start menu, clicking {{{Run...}}}, entering {{{cmd}}} and clicking {{{OK}}}. In Windows Vista or Windows 7 the terminal is opened by opening the Windows menu and entering {{{cmd}}} into the search field and pressing {{{Enter}}}.
+To build chem1d a terminal is necessary.
+In Windows 10 one can open a terminal by opening the Windows start menu, searching for 'PowerShell' and pressing enter.
 
-The first step is to checkout the chem1d source. To do so navigate to a suitable location, using {{{cd}}}. The complete path of this location cannot be too long due to constraints in the line width of the FORTRAN source files. At this location enter:
-
-{{{
-    #!sh
-    svn co https://tfe-ct-svn.wtb.tue.nl/svn/chem1d/<source-path> <dest-path>
-}}}
-
-where {{{<source-path>}}} is the path of the copy you need and {{{<dest-path>}}} is the location where your working copy should be downloaded. For the latest development version use {{{trunk}}} as the path. Other paths, including stable releases and experimental branches, can be looked up in the [https://tfe-ct-svn.wtb.tue.nl/browser source browser]. Then navigate to the {{{<dest-path>}}} directory. This step can also be performed using a Graphical User Interface (GUI) with TortoiseSVN from Windows Explorer.
-
-The second step is configuring the building environment. This is done using the following command from the chem1d\build directory:
-
-{{{
+The second step is configuring the building environment. This is done using the following command from the chem1d build directory:
+'''
     #!sh
     cmake -G "Unix Makefiles" ..
-}}}
+'''
 
 This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI from the Windows start menu. Locate your build and source directories in the chem1d directory and press {{{Configure}}}. After the configure all available options for the build can be seen and turned on or off. If these options are changed the {{{Configure}}} button has to be pressed again. When all options are set as planned press the {{{Generate}}} button. The options can also be set on the command line using the switch {{{-D <option>=ON}}}.
 
