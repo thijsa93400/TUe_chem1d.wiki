@@ -1,4 +1,4 @@
-# Introduction to chem1d
+# Introduction to CHEM1D
 
 CHEM1D is a code for the numerical simulation of one-dimensional laminar flames. 
 It solves the combustion equations including detailed models for chemistry and transport. 
