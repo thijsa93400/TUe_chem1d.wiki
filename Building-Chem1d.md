@@ -33,27 +33,25 @@ To get everything functioning properly the Path environmental variable has to be
 The first step is to clone the chem1d source to your local machine.
 Somewhere in the GUI (image will be added soon) there will be an option to clone a repository, press it.
 Chose clone from URL and insert the following URL:
-```
+>>>
 https://gitlab.tue.nl/van-oijen/chem1d.git
-```
+>>>
 Then chose a path of your choosing where the repository will be cloned to.
 
 To build chem1d a terminal is necessary.
 In Windows 10 one can open a terminal by opening the Windows start menu, searching for *PowerShell* and pressing enter.
 
 The second step is configuring the building environment. This is done using the following command from the chem1d build directory:
-```PowerShell
-  cmake -G "Unix Makefiles" ..
+```powershell
+  D:\Documents\Codes\chem1d\build> cmake ..
 ```
 
 This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI from the Windows start menu. Locate your build and source directories in the chem1d directory and press {{{Configure}}}. After the configure all available options for the build can be seen and turned on or off. If these options are changed the {{{Configure}}} button has to be pressed again. When all options are set as planned press the {{{Generate}}} button. The options can also be set on the command line using the switch {{{-D <option>=ON}}}.
 
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
-
-{{{
-    #!sh
-    make install
-}}}
+```powershell
+  D:\Documents\Codes\chem1d\build> make install
+```
 
 from the {{{chem1d\build}}} directory.
 
@@ -69,11 +67,9 @@ This manual is written with Ubuntu Linux in mind. All commands can also be used 
 === Installing requirements ===
 
 In Ubuntu Linux the installation of the chem1d requirements can be performed from the commandline by entering:
-
-{{{
-    #!sh
-    sudo apt-get install build-essential gcc gfortran g++ subversion make cmake cmake-gui
-}}}
+```console
+    :~$ sudo apt-get install build-essential gcc gfortran g++ subversion make cmake cmake-gui
+```
 
 === Building chem1d ===
 
