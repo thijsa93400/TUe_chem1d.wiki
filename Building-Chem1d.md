@@ -1,19 +1,29 @@
-# Building CHEM1D from source
+# Building Chem1d from source
+This page describes how to build [Chem1d](Home) from the source files provided in the [GitLab](https://gitlab.tue.nl/van-oijen/chem1d/) repository.
+This description is made for Microsoft Windows and for Ubuntu Linux.
+For both operating systems [CMake](https://en.wikipedia.org/wiki/CMake) is used in combination with the [GNU Compiler Collection (GCC)](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) to build the source code.
 
-This page describes how to build [CHEM1D](Home) from the source files provided in the [GitLab](https://gitlab.tue.nl/van-oijen/chem1d/) repository. 
-This description is made for Microsoft Windows and for Ubuntu Linux. 
-For both operating systems [CMake](https://cmake.org/) is used in combination with the [GNU Compiler Collection (GCC)](https://gcc.gnu.org/) to build the source code. 
-[[TOC(inline, heading=Building chem1d from source)]]
+## Microsoft Windows
+To build Chem1d from source on Microsoft Windows several tools are needed that are not included in Windows.
+These tools have to be installed before Chem1d can be build from the source files.
+This is method runs Chem1d natively, in windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) which effectively install Linux inside windows and is the advised method if you have to do code development.
+If you wish to go this route follow the instructions from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10), if possible make the update to WSL 2 it should be much improved.
+After installing WSL you can install your favorite Linux distribution directly from the [Microsoft store](https://aka.ms/wslstore), Ubuntu is generally precieved to be the most user friendly.
+If you use WSL you instruction will be identical to the instructions for Linux, the remaining instruction are not required for you.
 
-== Microsoft Windows ==
+### Installing requirements for windows
+To be able to install Chem1d first the toolchain for a Fortran build has to be set up.
+The first step is [git](https://en.wikipedia.org/wiki/Git), git can be downloaded [here](https://git-scm.com/downloads).
+If you are not afraid for the dreaded black box called [command prompt](https://en.wikipedia.org/wiki/Cmd.exe) (or more recently the blue [PowerShell](https://en.wikipedia.org/wiki/PowerShell)) you can use git as is.
+Since you are using windows this is likely not the case (install Chem1d will require a terminal at some stage), a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
+[Github Desktop](https://desktop.github.com/) is from GitHub it is free, has many features and above all looks nice.
+Instruction for graphical interfaces are dependt on the interface used, so they will not be provided in detail here.
 
-To build [wiki:Chem1d Chem1d] from source on Microsoft Windows several tools are needed that are not included in Windows. These tools have to be installed before [wiki:Chem1d Chem1d] can be build from the source files.
-
-=== Installing requirements ===
-
-To be able to install chem1d first the toolchain for a FORTRAN build has to be set up. The first step in the toolchain is [wiki:DeveloperSubversion DeveloperSubversion]. The recommended SVN provider is SlikSVN and it can be downloaded from [http://www.sliksvn.com/en/download sliksvn.com]. To have a graphical interface with SVN integrated into Windows Explorer one could also use [http://tortoisesvn.net/downloads.html TortoiseSVN]. Slik SVN is required for full functionality, but TortoiseSVN is recommended as an addition for most Windows users. For both SVN packages the typical installation is good enough for our purposes. Of course advanced users are encouraged to determine their own installation requirements.
-
-The second requirement in the toolchain is [http://cmake.org CMake]. To be able to build [wiki:Chem1d Chem1d] download the latest version of CMake from the [http://cmake.org/cmake/resources/software.html downloads section] and install it. The compilers to be used are found in the GNU Compiler Collection. These can be downloaded in binary form from [http://www.equation.com/servlet/equation.cmd?fa=fortran equation.com]. Please install these compilers and the included version of GNU make. The last piece of software needed to build [wiki:Chem1d Chem1d] is the Microsoft Windows Software Development Kit (SDK). Please downloaded from [http://msdn.microsoft.com/en-us/windows/bb980924 Microsoft] and install.
+The second requirement in the toolchain is [CMake](http://cmake.org).
+To be able to build Chem1d download the latest version of CMake [here](https://cmake.org/download/) and install it.
+The compilers to be used are found in the GNU Compiler Collection.
+These can be downloaded in binary form from [equation.com](http://www.equation.com/servlet/equation.cmd?fa=fortran).
+Please install these compilers and the included version of GNU make. The last piece of software needed to build Chem1d is the Microsoft Windows Software Development Kit (SDK). Please downloaded from [Microsoft](http://msdn.microsoft.com/en-us/windows/bb980924) and install.
 
 To get everything functioning properly the Path environmental variable has to be adapted. To do so open the Windows menu and right-click on {{{Computer}}}. Now select {{{Properties}}} and click on {{{Advanced system settings}}} and in this screen click on {{{Environmental Variables...}}}. In the bottom section select the {{{Path}}} variable and click {{{Edit}}}. Now add {{{;C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin;C:\Program Files\CMake 2.8\bin}}} at the end of the line and click {{{OK}}} three times.
 

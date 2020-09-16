@@ -3,9 +3,9 @@
 - Chem1d
 - Chem1dInstallManual
 - Chem1dBuild
-- Chem1dCygwinPackageList 
+- Chem1dCygwinPackageList
 - Chem1dUserManual
-- Chem1dReferenceManual 
+- Chem1dReferenceManual
 - DeveloperWorkFlow
 - DeveloperSubversion
 - DeveloperBuildBot
@@ -13,5 +13,5 @@
 - DeveloperVisualStudio
 - Chem1dFaq
 
-At this moment the installation of chem1d is performed by compiling from source. 
-This is described in [Chem1dBuild]
+At this moment the installation of chem1d is performed by compiling from source.
+This is described in [Building-Chem1d](Chem1dBuild)
