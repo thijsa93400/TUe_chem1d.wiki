@@ -21,4 +21,4 @@ Especially, in studies on flamelet-based reduction methods like FGM, it plays a 
 Since several years, a license to use the code is offered.
 Currently, CHEM1D is used by almost twenty academic and industrial research groups within Europe.
 
-You can find how to build Chem1d from source [here](Installing-Chem1d)
+You can find how to build Chem1d from source [here](Building-Chem1d)

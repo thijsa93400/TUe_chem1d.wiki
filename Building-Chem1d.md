@@ -33,9 +33,7 @@ To get everything functioning properly the Path environmental variable has to be
 The first step is to clone the chem1d source to your local machine.
 Somewhere in the GUI (image will be added soon) there will be an option to clone a repository, press it.
 Chose clone from URL and insert the following URL:
->>>
-https://gitlab.tue.nl/van-oijen/chem1d.git
->>>
+> https://gitlab.tue.nl/van-oijen/chem1d.git
 Then chose a path of your choosing where the repository will be cloned to.
 
 To build chem1d a terminal is necessary.
@@ -60,44 +58,66 @@ The chem1d and selected tools binaries are now found in the {{{bin}}} directory.
 ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui1.png)]] ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui2.png)]]||
 ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui3.png)]] || ||
 
-== Ubuntu Linux ==
+## Ubuntu Linux
+This manual is written with Ubuntu Linux in mind.
+All commands can also be used in other Debian based Operating Systems.
+For other Linux distributions the installation of requirements must be adapted to your specific distro, but in general the build commands can be used in all distributions.
+The build process relies on using the terminal, which can be launched using the keyboard shortcut *CTRL+ALT+T*.
 
-This manual is written with Ubuntu Linux in mind. All commands can also be used in other Debian based Operating Systems. For other Linux distributions the installation of requirements must be adapted to your specific distro, but in general the build commands can be used in all distributions. Take care to install all packages listed in [wiki:Chem1dLinuxPackageList Chem1dLinuxPackageList] with the proper versions. It is assumed that the reader knows how to use a command line interface.
-
-=== Installing requirements ===
-
-In Ubuntu Linux the installation of the chem1d requirements can be performed from the commandline by entering:
-```console
-    :~$ sudo apt-get install build-essential gcc gfortran g++ subversion make cmake cmake-gui
+### Installing requirements
+These install requirements assume you are not using a cluster, for those using one of the Eindhoven University of Technology compute clusters there is a dedicated section.
+In Ubuntu Linux the installation of the chem1d requirements can be performed from the terminal by entering:
+```shell
+  chem1d@workstation:~$ sudo apt-get install build-essential gcc gfortran g++ make cmake git
 ```
 
-=== Building chem1d ===
+### Building chem1d
+The first step is to checkout the chem1d source.
+To do so navigate to a location where you wish to clone the source code to.
+This can be done by using cd (Change Directory), for example
+'''shell
+  chem1d@workstation:~$ cd ~/Codes
+'''
+The *~* means the current users home drive, in Linux this home drive should be used for all user files.
+The Chem1d repository can now be cloned to the local machine using:
+'''shell
+  chem1d@workstation:~/Codes$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
+'''
+This command will clone the repository from the GitLab server to your local machine, it will create a new folder called *chem1d*.
+The command will also ask for your username and password of the TU/e GitLab server.
+If you want to do development work on Chem1d it is advised to read how to use Git, a good tutorial can be found [here](https://www.tutorialspoint.com/git/).
+When you just want to use Chem1d, knowing the above *clone* command is sufficient.
 
-The first step is to checkout the chem1d source. To do so navigate to a suitable location, using {{{cd}}}. The complete path of this location cannot be too long due to constraints in the line width of the FORTRAN source files. At this location enter:
-
-{{{
-    #!sh
-    svn co https://tfe-ct-svn.wtb.tue.nl/svn/chem1d/<source-path> <dest-path>
-}}}
-
-where {{{<source-path>}}} is the path of the copy you need and {{{<dest-path>}}} is the location where your working copy should be downloaded. For the latest development version use {{{trunk}}} as the path. Other paths, including stable releases and experimental branches, can be looked up in the [https://tfe-ct-svn.wtb.tue.nl/browser source browser]. Then navigate to the {{{<dest-path>}}} directory.
-
-The second step is configuring the building environment. This is done using the following command from the chem1d\build directory:
-
-{{{
-    #!sh
-    cmake ..
-}}}
-
-This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI (cmake-gui command). Locate your build and source directories in the chem1d directory and press {{{Configure}}}. After the configure all available options for the build can be seen and turned on or off. If these options are changed the {{{Configure}}} button has to be pressed again. The options can also be set on the command line using the switch {{{-D <option>=ON}}}.
-
+The second is to configure the Chem1d build, first we have to make a *build* folder in our Chem1d folder:
+'''shell
+  chem1d@workstation:~/Codes$ cd chem1d
+  chem1d@workstation:~/Codes/chem1d$ mkdir build
+  chem1d@workstation:~/Codes/chem1d$ cd build
+'''
+Now the building environment can be configured using cmake,
+'''shell
+  chem1d@workstation:~/Codes/chem1d/build$ cmake ..
+'''
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
+'''shell
+  chem1d@workstation:~/Codes/chem1d/build$ make install
+'''
+This should start compiling the source code, which takes a minute or two.
 
-{{{
-    #!sh
-    make install
-}}}
+The chem1d and selected tools binaries are now found in the *bin* directory.
+If necessary this *bin* directory can be placed anywhere and the rest of the source code can be removed.
 
-from the {{{chem1d/build}}} directory
+### Building on clusters
+This guide assumes you know how to ssh into the compute clusters.
+Normally the required modules should alread be loaded, if an error occurs load the modules described blow, these are cluster specific!
 
-The chem1d and selected tools binaries are now found in the {{{bin}}} directory. If necessary this {{{bin}}} directory can be placed anywhere and the rest of the source code can be removed.
+If you use [newcluster.wtb.tue.nl](newcluster.wtb.tue.nl) you can load the required modules with:
+'''shell
+  [user@masternode ~] module load gcc/6.2.0
+'''
+
+If you use [hpc.tue.nl](hpc.tue.nl) then the required modules can be loaded using
+'''shell
+[user@tue-login ~] module load gcc/9.2.0 cmake/3.11.4
+'''
+Afterward you can follow the build instructions provided above under the Linux section (the repository can directly be cloned to the cluster).
