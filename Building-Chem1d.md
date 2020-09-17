@@ -100,7 +100,7 @@ chem1d@workstation:~/Codes/chem1d$ cd build
 ```
 Now the building environment can be configured using cmake,
 ```shell
-  chem1d@workstation:~/Codes/chem1d/build$ cmake ..
+chem1d@workstation:~/Codes/chem1d/build$ cmake ..
 ```
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
 ```shell
