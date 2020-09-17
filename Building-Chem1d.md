@@ -4,6 +4,8 @@ This description is made for Microsoft Windows and for Ubuntu Linux.
 For both operating systems [CMake](https://en.wikipedia.org/wiki/CMake) is used in combination with the [GNU Compiler Collection (GCC)](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) to build the source code.
 
 ## Microsoft Windows
+**Windows build instruction still need to be finalized!**
+
 To build Chem1d from source on Microsoft Windows several tools are needed that are not included in Windows.
 These tools have to be installed before Chem1d can be build from the source files.
 This is method runs Chem1d natively, in windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) which effectively install Linux inside windows and is the advised method if you have to do code development.
@@ -41,14 +43,14 @@ In Windows 10 one can open a terminal by opening the Windows start menu, searchi
 
 The second step is configuring the building environment. This is done using the following command from the chem1d build directory:
 ```powershell
-  D:\Documents\Codes\chem1d\build> cmake ..
+D:\Documents\Codes\chem1d\build> cmake ..
 ```
 
 This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI from the Windows start menu. Locate your build and source directories in the chem1d directory and press {{{Configure}}}. After the configure all available options for the build can be seen and turned on or off. If these options are changed the {{{Configure}}} button has to be pressed again. When all options are set as planned press the {{{Generate}}} button. The options can also be set on the command line using the switch {{{-D <option>=ON}}}.
 
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
 ```powershell
-  D:\Documents\Codes\chem1d\build> make install
+D:\Documents\Codes\chem1d\build> make install
 ```
 
 from the {{{chem1d\build}}} directory.
@@ -68,40 +70,40 @@ The build process relies on using the terminal, which can be launched using the 
 These install requirements assume you are not using a cluster, for those using one of the Eindhoven University of Technology compute clusters there is a dedicated section.
 In Ubuntu Linux the installation of the chem1d requirements can be performed from the terminal by entering:
 ```shell
-  chem1d@workstation:~$ sudo apt-get install build-essential gcc gfortran g++ make cmake git
+chem1d@workstation:~$ sudo apt-get install build-essential gcc gfortran g++ make cmake git
 ```
 
 ### Building chem1d
 The first step is to checkout the chem1d source.
 To do so navigate to a location where you wish to clone the source code to.
 This can be done by using cd (Change Directory), for example
-'''shell
-  chem1d@workstation:~$ cd ~/Codes
-'''
+```shell
+chem1d@workstation:~$ cd ~/Codes
+```
 The *~* means the current users home drive, in Linux this home drive should be used for all user files.
 The Chem1d repository can now be cloned to the local machine using:
-'''shell
-  chem1d@workstation:~/Codes$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
-'''
+```shell
+chem1d@workstation:~/Codes$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
+```
 This command will clone the repository from the GitLab server to your local machine, it will create a new folder called *chem1d*.
 The command will also ask for your username and password of the TU/e GitLab server.
 If you want to do development work on Chem1d it is advised to read how to use Git, a good tutorial can be found [here](https://www.tutorialspoint.com/git/).
 When you just want to use Chem1d, knowing the above *clone* command is sufficient.
 
 The second is to configure the Chem1d build, first we have to make a *build* folder in our Chem1d folder:
-'''shell
-  chem1d@workstation:~/Codes$ cd chem1d
-  chem1d@workstation:~/Codes/chem1d$ mkdir build
-  chem1d@workstation:~/Codes/chem1d$ cd build
-'''
+```shell
+chem1d@workstation:~/Codes$ cd chem1d
+chem1d@workstation:~/Codes/chem1d$ mkdir build
+chem1d@workstation:~/Codes/chem1d$ cd build
+```
 Now the building environment can be configured using cmake,
-'''shell
+```shell
   chem1d@workstation:~/Codes/chem1d/build$ cmake ..
-'''
+```
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
-'''shell
-  chem1d@workstation:~/Codes/chem1d/build$ make install
-'''
+```shell
+chem1d@workstation:~/Codes/chem1d/build$ make install
+```
 This should start compiling the source code, which takes a minute or two.
 
 The chem1d and selected tools binaries are now found in the *bin* directory.
@@ -112,12 +114,12 @@ This guide assumes you know how to ssh into the compute clusters.
 Normally the required modules should alread be loaded, if an error occurs load the modules described blow, these are cluster specific!
 
 If you use [newcluster.wtb.tue.nl](newcluster.wtb.tue.nl) you can load the required modules with:
-'''shell
-  [user@masternode ~] module load gcc/6.2.0
-'''
+```shell
+[user@masternode ~] module load gcc/6.2.0
+```
 
 If you use [hpc.tue.nl](hpc.tue.nl) then the required modules can be loaded using
-'''shell
+```shell
 [user@tue-login ~] module load gcc/9.2.0 cmake/3.11.4
-'''
+```
 Afterward you can follow the build instructions provided above under the Linux section (the repository can directly be cloned to the cluster).
