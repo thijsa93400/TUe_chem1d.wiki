@@ -35,7 +35,9 @@ To get everything functioning properly the Path environmental variable has to be
 The first step is to clone the chem1d source to your local machine.
 Somewhere in the GUI (image will be added soon) there will be an option to clone a repository, press it.
 Chose clone from URL and insert the following URL:
-> https://gitlab.tue.nl/van-oijen/chem1d.git
+>>>
+https://gitlab.tue.nl/van-oijen/chem1d.git
+>>>
 Then chose a path of your choosing where the repository will be cloned to.
 
 To build chem1d a terminal is necessary.
