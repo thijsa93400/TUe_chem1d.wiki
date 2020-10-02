@@ -18,12 +18,14 @@ If you are not afraid for the dreaded black box called [command prompt](https://
 Since you are using windows this is likely not the case, a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
 [Github Desktop](https://desktop.github.com/) is from GitHub, it is free, has many features and above all looks nice.
 Instruction for graphical interfaces are depended on the interface used, so they will not be provided in detail here.
+After installing, you will be faced with the _MinGW Installation Manager_ (if not than you should be able to find it in your start menu), from here you can download gnu tools that have been ported to windows.
+In the list of _Basic Setup_ select _mingw32-base-bin_, _mingw32-gcc-fortran-bin_ and _mingw32-g++-fortran-bin press from the menu _Instalation_, _Apply Changes_.
+This will download and install the compilers you need.
 
 The second requirement in the toolchain is [CMake](http://cmake.org).
 To be able to build Chem1d download the latest version of CMake [here](https://cmake.org/download/) and install it.
-The compilers to be used are found in the GNU Compiler Collection.
-These can be downloaded in binary form from [equation.com](http://www.equation.com/servlet/equation.cmd?fa=fortran).
-Please install these compilers and the included version of GNU make. The last piece of software needed to build Chem1d is the Microsoft Windows Software Development Kit (SDK). Please download from [Microsoft](http://msdn.microsoft.com/en-us/windows/bb980924) and install.
+The compilers to be used are found in the GNU Compiler Collection, on windows you need a ported version one is available at [mingw](www.mingw.org/) or [download here](https://osdn.net/projects/mingw/releases/).
+Install it to a location of your choosing, the _User Interface Options_ can be left at default.
 
 [//]: # (To get everything functioning properly the Path environmental variable has to be adapted. To do so open the Windows menu and right-click on {{{Computer}}}. Now select {{{Properties}}} and click on {{{Advanced system settings}}} and in this screen click on {{{Environmental Variables...}}}. In the bottom section select the {{{Path}}} variable and click {{{Edit}}}. Now add {{{;C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin;C:\Program Files\CMake 2.8\bin}}} at the end of the line and click {{{OK}}} three times.)
 
@@ -52,7 +54,7 @@ D:\Documents\Codes\chem1d> cd build
 The first command will change the drive letter (I cloned chem1d to my D-drive), the second goes to the chem1d source code, the third makes the build folder, and the last changes the directory to the build folder.
 This is done using the following command from the chem1d build directory:
 ```powershell
-D:\Documents\Codes\chem1d\build> cmake ..
+D:\Documents\Codes\chem1d\build> cmake -G "Unix Makefiles" ..
 ```
 This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI from the Windows start menu. Locate your build and source directories in the chem1d directory and press _Configure_. After the configure all available options for the build can be seen and turned on or off. If these options are changed the _Configure_ button has to be pressed again. When all options are set as planned press the _Generate_ button. The options can also be set on the command line using the switch _-D <option>=ON_.
 
