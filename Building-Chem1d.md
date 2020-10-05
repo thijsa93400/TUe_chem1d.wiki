@@ -4,9 +4,10 @@ This description is made for Microsoft Windows and for Ubuntu Linux.
 For both operating systems [CMake](https://en.wikipedia.org/wiki/CMake) is used in combination with the [GNU Compiler Collection (GCC)](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) to build the source code.
 
 ## Microsoft Windows
+The advised method for running Chem1d on a Windows machine is trough WSL.
 To build Chem1d from source on Microsoft Windows several tools are needed that are not included in Windows.
 These tools have to be installed before Chem1d can be build from the source files.
-This is method runs Chem1d natively, in windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) which effectively install Linux inside windows and is the advised method.
+This is method runs Chem1d natively, in Windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) which effectively install Linux inside windows and is the advised method.
 If you wish to go this route follow the instructions from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10), if possible make the update to WSL 2 it should be much improved.
 After installing WSL you can install your favorite Linux distribution directly from the [Microsoft store](https://aka.ms/wslstore), Ubuntu is generally perceived to be the most user-friendly.
 If you use WSL your instructions will be identical to the instructions for Linux, the remaining instructions for windows are not required for you.
