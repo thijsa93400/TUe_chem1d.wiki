@@ -32,7 +32,10 @@ Install it to a location of your choosing, the _User Interface Options_ can be l
 ### Building chem1d
 The first step is to clone the chem1d source to your local machine.
 In Github Desktop the keyboard shortcut ***CTRL+SHIFT+O*** this will open the _Clone a repository_ window.
-From there you can select from three different option clone from _GitHub.com_, _GitHub Enterprise Server_ or _URL_, we will select the _URL_ option.
+From there you can select from three different option clone from _GitHub.com_, _GitHub Enterprise Server_ or _URL_, we will select the _URL_ option, see image:
+
+![GitLabDesktop_url](uploads/d9857c2480de5a03af5a608068bfbde2/GitLabDesktop_url.PNG)
+
 It then asks you to provide the URL, provide:
 >>>
 https://gitlab.tue.nl/van-oijen/chem1d.git
