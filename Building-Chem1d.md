@@ -20,7 +20,7 @@ It is not required, but you can use it.
 Start by following the instructions from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10), if possible make the update to WSL 2 it should be much improved.
 The update to WSL 2 can be a bit challenging, so if you do not feel confident just keep WSL 1.
 After installing WSL you can install your favorite Linux distribution directly from the [Microsoft store](https://aka.ms/wslstore), Ubuntu is generally perceived to be the most user-friendly (the one this instruction assume you use).
-At this stage, you have an app called "Unbuntu", which launches Ubuntu in a terminal.
+At this stage, you have an app called "Ubuntu", which launches Ubuntu in a terminal.
 WSL does not support any form of a graphical interface, so you must use the terminal.
 The remaining instructions are identical to the instructions of Linux (start where the terminal instruction start).
 
