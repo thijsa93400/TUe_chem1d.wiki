@@ -14,4 +14,4 @@
 - Chem1dFaq
 
 At this moment the installation of chem1d is performed by compiling from source.
-This is described in [Building-Chem1d](Chem1dBuild)
+This is described in [Building-Chem1d](Chem1d Build)

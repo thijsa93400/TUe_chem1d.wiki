@@ -1,107 +1,170 @@
 # Building Chem1d from source
 This page describes how to build [Chem1d](Home) from the source files provided in the [GitLab](https://gitlab.tue.nl/van-oijen/chem1d/) repository.
-This description is made for Microsoft Windows and for Ubuntu Linux.
+This description is made for Microsoft Windows and Ubuntu Linux.
 For both operating systems [CMake](https://en.wikipedia.org/wiki/CMake) is used in combination with the [GNU Compiler Collection (GCC)](https://en.wikipedia.org/wiki/GNU_Compiler_Collection) to build the source code.
 
 ## Microsoft Windows
-To build Chem1d from source on Microsoft Windows several tools are needed that are not included in Windows.
-These tools have to be installed before Chem1d can be build from the source files.
-This is method runs Chem1d natively, in windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux) which effectively install Linux inside windows and is the advised method if you have to do code development.
-If you wish to go this route follow the instructions from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10), if possible make the update to WSL 2 it should be much improved.
-After installing WSL you can install your favorite Linux distribution directly from the [Microsoft store](https://aka.ms/wslstore), Ubuntu is generally precieved to be the most user friendly.
-If you use WSL you instruction will be identical to the instructions for Linux, the remaining instruction are not required for you.
+On Windows systems there are two ways to compile Chem1d from source:
+1. In Windows 10 there is support for [Windows Subsystems for Linux (WSL)](https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux)
+2. For older systems a ported version of GNU tools should be used (a native Windows install).
 
-### Installing requirements for windows
-To be able to install Chem1d first the toolchain for a Fortran build has to be set up.
-The first step is [git](https://en.wikipedia.org/wiki/Git), git can be downloaded [here](https://git-scm.com/downloads).
-If you are not afraid for the dreaded black box called [command prompt](https://en.wikipedia.org/wiki/Cmd.exe) (or more recently the blue [PowerShell](https://en.wikipedia.org/wiki/PowerShell)) you can use git as is.
-Since you are using windows this is likely not the case, a list of fancy interfaces is available [here](https://git-scm.com/download/gui/windows).
-[Github Desktop](https://desktop.github.com/) is from GitHub, it is free, has many features and above all looks nice.
-Instruction for graphical interfaces are dependt on the interface used, so they will not be provided in detail here.
+If you use WSL a virtual machine is installed, in this virtual machine, Linux runs like Linux.
+When you compile Chem1d inside WSL, you can only run Chem1d inside the virtual machine.
+If you use ported Linux tools, this does not have to be the case.
+We provide separate instructions for both.
+In either case, you must use a terminal-like environment.
+For those who think the default windows command prompt is ugly and cumbersome, recently Microsoft released the [windows terminal](https://www.microsoft.com/en-us/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab).
+It is not required, but you can use it.
 
-The second requirement in the toolchain is [CMake](http://cmake.org).
-To be able to build Chem1d download the latest version of CMake [here](https://cmake.org/download/) and install it.
-The compilers to be used are found in the GNU Compiler Collection.
-These can be downloaded in binary form from [equation.com](http://www.equation.com/servlet/equation.cmd?fa=fortran).
-Please install these compilers and the included version of GNU make. The last piece of software needed to build Chem1d is the Microsoft Windows Software Development Kit (SDK). Please downloaded from [Microsoft](http://msdn.microsoft.com/en-us/windows/bb980924) and install.
+### Windows Subsystems for Linux
+Start by following the instructions from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10), if possible make the update to WSL 2 it should be much improved.
+The update to WSL 2 can be a bit challenging, so if you do not feel confident just keep WSL 1.
+After installing WSL you can install your favorite Linux distribution directly from the [Microsoft store](https://aka.ms/wslstore), Ubuntu is generally perceived to be the most user-friendly (the one this instruction assume you use).
+At this stage, you have an app called "Ubuntu", which launches Ubuntu in a terminal.
+WSL does not support any form of a graphical interface, so you must use the terminal.
+The remaining instructions are identical to the instructions of Linux (start where the terminal instruction start).
 
-To get everything functioning properly the Path environmental variable has to be adapted. To do so open the Windows menu and right-click on {{{Computer}}}. Now select {{{Properties}}} and click on {{{Advanced system settings}}} and in this screen click on {{{Environmental Variables...}}}. In the bottom section select the {{{Path}}} variable and click {{{Edit}}}. Now add {{{;C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin;C:\Program Files\CMake 2.8\bin}}} at the end of the line and click {{{OK}}} three times.
+### Native Windows install
+For a native build of Chem1d on Windows, we need compilers.
+For this, we will use the GNU compilers.
+The GNU compilers are officially developed for Unix-like systems, so ports to Windows systems must be used.
+This makes compiling Chem1d on Windows a bit more challenging than on Linux, but no worries I will help you.
+Because we will need some Linux tools anyway, we are going to use a Linux like cross-compile tool for Windows.
+Sounds complicated, but the only important thing you have to know is that you will use a Linux emulator to do the building.
+The Linux emulator we are using is called [msys2](https://www.msys2.org/), the installer can be downloaded from [Github](https://github.com/msys2/msys2-installer/releases).
+Install msys2, by default it will be installed to _C:\msys64\_ which is fine.
 
-||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/path1.png)]] ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/path2.png)]]||
+After installing, you can launch your Linux terminal emulator.
+In this _C:\msys64_ folder there are three executables (three flavors of the emulator): 
+1. _msys2.exe_ a Linux emulator if you compile code using this one it can only run in this one.
+2. _mingw64.exe_ minimal Linux emulation intended to compile for native 64bit Windows.
+3. _mingw32.exe_ minimal Linux emulation intended to compile for native 32bit Windows.
+If you feel fancy you can add all of these to the Windows terminal, see instruction provided [here](https://www.msys2.org/docs/terminals/).
 
-### Building chem1d
-The first step is to clone the chem1d source to your local machine.
-Somewhere in the GUI (image will be added soon) there will be an option to clone a repository, press it.
-Chose clone from URL and insert the following URL:
-> https://gitlab.tue.nl/van-oijen/chem1d.git
-Then chose a path of your choosing where the repository will be cloned to.
+The last two options allow you to compile chem1d and use it anywhere on your computer.
+However, it is advised is to only install packages from _msys2.exe_.
+First, we are going to update all packages and install some extra ones, so launch _C:\msys64\msys2.exe_.
+After launching, you will be prompted with a nice black terminal, run:
+```shell
+chem1d@workstation:~$ pacman -Syuu
+```
+As of writing this, the main repository of packages is currently down, which makes the update painfully slow.
+I have added a section on how to disable the main repository, such that it will immediately jump to the secondary (instead of waiting for the time-out).
+After running the command it might ask to restart the terminal, do this.
+When the terminal is back rerun the _pacman -Syuu_ command until it tells you that all packages are up to date.
 
-To build chem1d a terminal is necessary.
-In Windows 10 one can open a terminal by opening the Windows start menu, searching for *PowerShell* and pressing enter.
+Now it is time to install compilers and other stuff!
+For the remainder, we will assume you wish to build chem1d, such that you can use it outside msys2.
+Furthermore, we will assume you are running a 64bit operating system (32 bit systems are practically gone).
+To install the required packages run (from _msys2.exe_!):
+```shell
+chem1d@workstation:~$ pacman -Sy mingw-w64-x86_64-toolchain  mingw-w64-x86_64-cmake git vim
+```
+This should have installed all packages we are going to need.
+Now close _msys2.exe_ and open _mingw64.exe_ (remember, native compiling for 64bit machine).
 
-The second step is configuring the building environment. This is done using the following command from the chem1d build directory:
-```powershell
-  D:\Documents\Codes\chem1d\build> cmake ..
+We are now ready to get a copy of chem1d and compile are the code.
+In this example, I am going to store and compile the code in _D:\Documents\Codes\chem1d_.
+First, we have to change the directory:
+```shell
+chem1d@workstation:~$ cd /d/Documents/Codes/
+```
+Next, we can clone the Chem1d repository:
+```shell
+chem1d@workstation:/d/Documents/Codes/$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
+```
+It should ask for the username and password you provided at <https://gitlab.tue.nl>, provide those.
+Congratulations, you have obtained a copied the chem1d GitLab repository to your machines.
+You know, this provided two-way traffic, improvements you make can be send back.
+
+The final step compiling, with the _mingw64.exe_ terminal open, create a new directory:
+```shell
+chem1d@workstation:/d/Documents/Codes/$ mkdir chem1d/build
+```
+Change into the build directory
+```shell
+chem1d@workstation:/d/Documents/Codes/$ cd chem1d/build
+```
+Now, generate the make files
+```shell
+chem1d@workstation:/d/Documents/Codes/chem1d/build$ cmake -G "Unix Makefiles" ..
+```
+Finally, time to compile!
+Run the command:
+```shell
+chem1d@workstation:/d/Documents/Codes/chem1d/build$ make install
+```
+This should create the chem1d inside the _D:\Documents\Codes\chem1d\bin_ folder.
+You can test if it works by running one of the test cases.
+The version you compiled should also be able to run from cmd.exe or in matlab with:
+```matlab 
+>> system('D:\Documents\Codes\chem1d\bin\chem1d.exe')
 ```
 
-This step can also be completed with the CMake graphical user interface. To do so open the CMake GUI from the Windows start menu. Locate your build and source directories in the chem1d directory and press {{{Configure}}}. After the configure all available options for the build can be seen and turned on or off. If these options are changed the {{{Configure}}} button has to be pressed again. When all options are set as planned press the {{{Generate}}} button. The options can also be set on the command line using the switch {{{-D <option>=ON}}}.
-
-Once this is complete the real building can start. This can only be performed from the command line. To do so run
-```powershell
-  D:\Documents\Codes\chem1d\build> make install
-```
-
-from the {{{chem1d\build}}} directory.
-
-The chem1d and selected tools binaries are now found in the {{{bin}}} directory. If necessary this {{{bin}}} directory can be placed anywhere and the rest of the source code can be removed.
-
-||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui1.png)]] ||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui2.png)]]||
-||[[Image(https://tfe-ct-svn.wtb.tue.nl/raw-attachment/wiki/Chem1dBuild/cmake-gui3.png)]] || ||
+### Disable msys repositories
+The main repository of msys2 tends to be down.
+You can disable it in a simple text-file, pacman will then resort directly to the secondary repository which makes updating much faster.
+If you installed msys2 on its default location, navigate in the windows explorer to:
+>>>
+ C:\msys64\etc\pacman.d
+>>>
+In this folder there should be three _mirrorlist.x_ files, you have to open each of these using notepad.
+The file should contain a list of _server = http:/xxxx_, you can disable any of these by commenting the line with a _#_ symbol.
+The first line is the default server, in _mirrorlist.mingw32_ this line reads:
+>>>
+ Server = http://repo.msys2.org/mingw/i686/
+>>>
+Modify it to
+>>>
+ #Server = http://repo.msys2.org/mingw/i686/
+>>>
+Do this also in _mirrorlist.mingw64_ and _mirrorlist.msys_ (the i686 part will be different in each of these).
 
 ## Ubuntu Linux
 This manual is written with Ubuntu Linux in mind.
 All commands can also be used in other Debian based Operating Systems.
-For other Linux distributions the installation of requirements must be adapted to your specific distro, but in general the build commands can be used in all distributions.
+For other Linux distributions the installation of requirements must be adapted to your specific distro.
+But in general, the build commands can be used in all distributions.
 The build process relies on using the terminal, which can be launched using the keyboard shortcut *CTRL+ALT+T*.
 
 ### Installing requirements
 These install requirements assume you are not using a cluster, for those using one of the Eindhoven University of Technology compute clusters there is a dedicated section.
 In Ubuntu Linux the installation of the chem1d requirements can be performed from the terminal by entering:
 ```shell
-  chem1d@workstation:~$ sudo apt-get install build-essential gcc gfortran g++ make cmake git
+chem1d@workstation:~$ sudo apt-get install build-essential gcc gfortran g++ make cmake git
 ```
 
 ### Building chem1d
-The first step is to checkout the chem1d source.
-To do so navigate to a location where you wish to clone the source code to.
+The first step is to clone the chem1d reposository.
+To do so navigate to a location where you wish to clone the source code.
 This can be done by using cd (Change Directory), for example
-'''shell
-  chem1d@workstation:~$ cd ~/Codes
-'''
+```shell
+chem1d@workstation:~$ cd ~/Codes
+```
 The *~* means the current users home drive, in Linux this home drive should be used for all user files.
 The Chem1d repository can now be cloned to the local machine using:
-'''shell
-  chem1d@workstation:~/Codes$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
-'''
+```shell
+chem1d@workstation:~/Codes$ git clone https://gitlab.tue.nl/van-oijen/chem1d.git
+```
 This command will clone the repository from the GitLab server to your local machine, it will create a new folder called *chem1d*.
 The command will also ask for your username and password of the TU/e GitLab server.
 If you want to do development work on Chem1d it is advised to read how to use Git, a good tutorial can be found [here](https://www.tutorialspoint.com/git/).
 When you just want to use Chem1d, knowing the above *clone* command is sufficient.
 
-The second is to configure the Chem1d build, first we have to make a *build* folder in our Chem1d folder:
-'''shell
-  chem1d@workstation:~/Codes$ cd chem1d
-  chem1d@workstation:~/Codes/chem1d$ mkdir build
-  chem1d@workstation:~/Codes/chem1d$ cd build
-'''
+First, we have to make a *build* folder in our Chem1d folder:
+```shell
+chem1d@workstation:~/Codes$ cd chem1d
+chem1d@workstation:~/Codes/chem1d$ mkdir build
+chem1d@workstation:~/Codes/chem1d$ cd build
+```
 Now the building environment can be configured using cmake,
-'''shell
-  chem1d@workstation:~/Codes/chem1d/build$ cmake ..
-'''
+```shell
+chem1d@workstation:~/Codes/chem1d/build$ cmake ..
+```
 Once this is complete the real building can start. This can only be performed from the command line. To do so run
-'''shell
-  chem1d@workstation:~/Codes/chem1d/build$ make install
-'''
+```shell
+chem1d@workstation:~/Codes/chem1d/build$ make install
+```
 This should start compiling the source code, which takes a minute or two.
 
 The chem1d and selected tools binaries are now found in the *bin* directory.
@@ -109,15 +172,15 @@ If necessary this *bin* directory can be placed anywhere and the rest of the sou
 
 ### Building on clusters
 This guide assumes you know how to ssh into the compute clusters.
-Normally the required modules should alread be loaded, if an error occurs load the modules described blow, these are cluster specific!
+Normally the required modules should already be loaded, if an error occurs load the modules described below, these are cluster-specific!
 
 If you use [newcluster.wtb.tue.nl](newcluster.wtb.tue.nl) you can load the required modules with:
-'''shell
-  [user@masternode ~] module load gcc/6.2.0
-'''
+```shell
+[user@masternode ~] module load gcc/6.2.0
+```
 
 If you use [hpc.tue.nl](hpc.tue.nl) then the required modules can be loaded using
-'''shell
+```shell
 [user@tue-login ~] module load gcc/9.2.0 cmake/3.11.4
-'''
-Afterward you can follow the build instructions provided above under the Linux section (the repository can directly be cloned to the cluster).
+```
+Afterward, you can follow the build instructions provided above under the Linux section (the repository can directly be cloned to the cluster).
