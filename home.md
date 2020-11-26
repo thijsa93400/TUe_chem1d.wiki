@@ -21,6 +21,6 @@ Since several years, a license to use the code is offered.
 Currently, CHEM1D is used by almost twenty academic and industrial research groups within Europe.
 
 Overview of the wiki:
-- [Build chem1d from source](/Installing Chem1d/Building-Chem1d.md)
-- [Build option for chem1d](/Installing Chem1d/Build-options.md)
-- [Input files of chem1d](/Chem1d input/Main.md)
+- [Build chem1d from source](/Installing Chem1d/Building-Chem1d)
+- [Build option for chem1d](/Installing Chem1d/Build-options)
+- [Input files of chem1d](/Chem1d input/Main)
