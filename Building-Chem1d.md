@@ -35,7 +35,7 @@ The Linux emulator we are using is called [msys2](https://www.msys2.org/), the i
 Install msys2, by default it will be installed to _C:\msys64\_ which is fine.
 
 After installing, you can launch your Linux terminal emulator.
-In this _C:\msys64_ folder there are three executables (three flavors of the emulator): 
+In this _C:\msys64_ folder there are three executables (three flavors of the emulator):
 1. _msys2.exe_ a Linux emulator if you compile code using this one it can only run in this one.
 2. _mingw64.exe_ minimal Linux emulation intended to compile for native 64bit Windows.
 3. _mingw32.exe_ minimal Linux emulation intended to compile for native 32bit Windows.
@@ -97,7 +97,7 @@ chem1d@workstation:/d/Documents/Codes/chem1d/build$ make install
 This should create the chem1d inside the _D:\Documents\Codes\chem1d\bin_ folder.
 You can test if it works by running one of the test cases.
 The version you compiled should also be able to run from cmd.exe or in matlab with:
-```matlab 
+```matlab
 >> system('D:\Documents\Codes\chem1d\bin\chem1d.exe')
 ```
 

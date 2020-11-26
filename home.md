@@ -1,5 +1,4 @@
 # Introduction to Chem1d
-
 Chem1d is a code for the numerical simulation of one-dimensional laminar flames.
 It solves the combustion equations including detailed models for chemistry and transport.
 Detailed reaction mechanisms complying with the CHEMKIN standard can be used.
@@ -22,5 +21,6 @@ Since several years, a license to use the code is offered.
 Currently, CHEM1D is used by almost twenty academic and industrial research groups within Europe.
 
 Overview of the wiki:
-- [Build chem1d from source](Building-Chem1d)
-- [Input files of chem1d](Chem1d_input/Main)
+- [Build chem1d from source](/Installing Chem1d/Building-Chem1d.md)
+- [Build option for chem1d](/Installing Chem1d/Build-options.md)
+- [Input files of chem1d](/Chem1d input/Main.md)
