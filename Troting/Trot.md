@@ -7,7 +7,7 @@ The trot tool is an additional tool that can convert any mechanism in CHEMKIN fo
 
 ### Using Trot
 - Run trot to generate a sample "task.dat" file.
-- List in the 5th, 6th and 7th lines the names including extention the mechanism, thermodynamic, and transport data, in this exact order.
+- List in the 5th, 6th and 7th lines the names including extention; the reaction, thermodynamic, and transport data, in this exact order.
 - Running trot now will generate a scheme.dat file which will list errors if any. Debug accordingly and run trot again.
 - The error free scheme.dat file can now be used in CHEM1D.
 
