@@ -1,7 +1,7 @@
 The trot tool is an additional tool that can convert any mechanism in CHEMKIN format to a mechanism file that is suitable for running in CHEM1D. By default, compiling CHEM1D does not create the binary for this tool and has to be enabled using CMAKE.
 
 ### Enabling Trot
-- Enable option in CmakeLists.txt : Line 96.
+- From the build folder, run ccmake <dir of src>, turn on trot tools
 - Build and compile CHEM1D as before.
 - The trot tool will appear in the bin folder along with the chem1d executable.
 
