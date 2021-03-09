@@ -1,4 +1,4 @@
-#Grid options
+# Grid options
 - [GRID_REGRID]
   Turns on/off regridding(adaptive mesh).
 - [GRID_UNIFORMITYMESH]
