@@ -29,7 +29,7 @@ The mixture fraction ($`Z`$) of reactants at the left and right side boundaries 
 [BOUNDARY_MIXTURECALCULATION]           
 MIXTUREFRACTION
 ```
-The mixture fraction is calculated following the definition given by Bilger (_cf_. Combustion & Flame, 1990). Accordingly, the fuel ($`Z\!=\!1`$) is stream is assumed to enter from the left side boundary, and the oxidizer ($`Z\!=\!0`$) is injected from the right side boundary through the option:
+The mixture fraction is calculated following the definition given by Bilger (_cf_. Combustion & Flame, 1990). Accordingly, the fuel ($`Z\!=\!1`$) stream is assumed to enter from the left side boundary, and the oxidizer ($`Z\!=\!0`$) is injected from the right side boundary through the option:
 ```
 [BOUNDARY_MIXTUREFRACTION]             
 1.000      0.000
