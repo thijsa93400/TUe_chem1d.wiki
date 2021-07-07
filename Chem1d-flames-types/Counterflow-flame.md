@@ -56,14 +56,14 @@ OPPOSEDJETS
 For this type of configuration, the distance between the fuel and oxidizer nozzles is an important parameter that governs the strain rate. 
 
 ## Igniting counterflow flame
-# Step 1: the frozen solution
+### Step 1: the frozen solution
 It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
 ```
 [MODEL_CHEMISTRY]
 FROZEN
 ```
 The solution shall be then used as the initialization of the igniting flame in another folder.
-# Step 2: the igniting flame solution
+### Step 2: the igniting flame solution
 The initialization file is declared by stating a name (e.g. yistart.dat) in "PREPROCESSING_STARTSOLUTIONFILE":
 ```
 [PREPROCESSING_STARTSOLUTIONFILE]
@@ -80,5 +80,10 @@ TIMEDEPENDENT
 5
 ```
 This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output. 
-The following figure is typical igniting progress.
-![ignition](uploads/2032365420e579269290384953509169/ignition.png)
+The following figure is typical igniting progress, viewed in a mixture fraction space.
+
+![ignition](uploads/1fbedca11ef1fb1e31d93e1a02678c4a/ignition.png)
+
+The ignition process in physical space can be depicted in the following Figure. Here it can be seen that at $`t =0`$ the maximum temperature is that of the hot oxidizer. As time progresses, ignition takes place and higher temperatures are reached.
+
+![CF-goodone.T](uploads/e7d8869ba71542cbc56144a71f7f1606/CF-goodone.T.png)
