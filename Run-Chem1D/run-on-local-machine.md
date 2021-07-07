@@ -36,7 +36,7 @@ When the simulation start, you will see the log message in the command prompt. Y
 ```shell
 chem1d@workstation:/path/to/working/directory$ chem1d &
 ```
-This command will run chem1d in the background. The log message will automatically be store in the `chem1d.log`.
+This command will run chem1d in the background. The log message will automatically be stored in the `chem1d.log`.
 
 # Compulsory
 ## defaults.csf<a name="defaults"></a>
