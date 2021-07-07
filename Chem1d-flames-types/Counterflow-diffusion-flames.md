@@ -13,7 +13,7 @@ One question that might arise from the Figure is, _how can this multidimensional
 
 To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``'settings.csf'`` file.
 
-For steady-state simulations are set up using the option: 
+Steady-state simulations are set up using the option: 
 ``` 
 [MODEL_SIMULATIONTYPE]                 
 STATIONARY
