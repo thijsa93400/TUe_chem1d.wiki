@@ -69,7 +69,7 @@ c_{p,i}\frac{M_i}{R} = [a_{1,i}T^{-2} + a_{2,i}T^{-1} + a_{3,i} + a_{4,i}T + a_{
 The total enthalpy is now computed by the following (improved) polynomial:
 ```math
 \begin{equation}
-h_i\frac{M_i}{RT} = [-a_{1,i}T^-2 + a_{2,i}T^{-1}\mathrm{ln}T + a_{3,i} + \frac{a_{4,i}}{2}T + \frac{a_{5,i}}{3}T^2 + \frac{a_{6,i}}{4}T^3 + \frac{a_{7,i}}{5}T^4 + a_{8,i}]
+h_i\frac{M_i}{RT} = [-a_{1,i}T^{-2} + a_{2,i}T^{-1}\mathrm{ln}T + a_{3,i} + \frac{a_{4,i}}{2}T + \frac{a_{5,i}}{3}T^2 + \frac{a_{6,i}}{4}T^3 + \frac{a_{7,i}}{5}T^4 + a_{8,i}]
 \end{equation}
 ```
 Finally, entropy is now computed according to:
