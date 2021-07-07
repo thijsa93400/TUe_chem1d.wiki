@@ -157,5 +157,8 @@ Lewis number file. If chem1d doesn’t find a species name in that file, it assu
 number for that species. So, if you create an empty Lewis number file, the Lewis numbers of
 all species will be set to one.
 ## Initial solution
+This file will be the initial condition in an unsteady case, and it will be the initial guess for a steady case. 
+if no file is provided, chem1d creates a uniform initial solution itself.
 
 [PREPROCESSING_STARTSOLUTIONFILE] 
+in the setting.csf, this entry should be changed to the name of the initial solution file we use.
