@@ -1,7 +1,9 @@
-\#Description
+## Description
 
-\#Examples
+
 
 ## Important settings
 
 To set up a counterflow diffusion flame in CHEM1D, following settings need to be applied:
+
+## Example
