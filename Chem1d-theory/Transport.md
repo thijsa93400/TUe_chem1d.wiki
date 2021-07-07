@@ -17,9 +17,9 @@ with:
 \end{equation}
 ```
 
-Equations (1) and (2) (REFERENCE MISSING) show that diffusion of mass is caused by a by concentration gradients, temperature gradients and pressure gradients. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
+Equations (1) and (2) show that diffusion of mass is caused by a by concentration gradients, temperature gradients and pressure gradients. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
 
-Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) (REFERENCE MISSING) is usually neglected. 
+Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) is usually neglected. 
 
 The multicomponent transport model (_COMPLEX_) computes the diffusion coefficients $`\mathcal{D}_{ij}`$ and $`D_{i}^{T}`$ using the Stefan-Maxwell equation: 
 ```math 
@@ -38,7 +38,7 @@ The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-speci
 \overrightarrow{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
 \end{equation}
 ```
-The mixture-averaged diffusion coefficient $`D_{im}`$ describes the diffusivityof the species in the mixture and is given by:
+The mixture-averaged diffusion coefficient $`D_{im}`$ describes the diffusivity of the species in the mixture and is given by:
 ```math 
 \begin{equation}
 D_{im}=\frac{\left ( 1-Y_i \right )}{\sum_{j\neq 1}^{N}\frac{X_j}{\mathcal{D}_{ij}}}
@@ -106,17 +106,17 @@ The computation of the species conductivity and viscosity is avoided by using th
 which are fitted to values computed with more accurate models discussed previously (this can be done with the postprocessing script named _fittransport.m_). 
 
 ## Mixture averaged and constant Lewis numbers combined
-Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity (Eq. 6 and 7) and the Fickian diffusion flux to compute the diffusion coefficient (Eq. 10 and 11). 
+Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity, according to Equations (6) and (7) and the Fickian diffusion flux to compute the diffusion coefficient, according to Equations (10) and (11). 
 
 # Heat flux
 
-The heat flux is modeled by Eq. 14:
+The heat flux is modeled by:
 ```math 
 \begin{equation}
 \vec{q} = - \lambda\nabla T + \sum_{i=1}^{N_s}h_i\rho Y_i \vec{V}_i-RT\sum_{i=1}^{N}\frac{D_i^T}{X_iM_i}\vec{d}_j
 \end{equation}
 ```
-The first term in Eq. 14 represents the well-known conduction heat transfer in the presence of a temperature gradient. The second term accounts for the heat flux through mass diffusion due to the different heat content of the various species. When the specific heats of all species are the same, this term is zero. The last term is the second-order heat flux due to the diffusion of mass, the Dufour effect.
+The first term in Eq. (14) represents the well-known conduction heat transfer in the presence of a temperature gradient. The second term accounts for the heat flux through mass diffusion due to the different heat content of the various species. When the specific heats of all species are the same, this term is zero. The last term is the second-order heat flux due to the diffusion of mass, the Dufour effect.
 
 # Viscous forces
 In counterflow flames, it is important to take into account viscous forces. 
