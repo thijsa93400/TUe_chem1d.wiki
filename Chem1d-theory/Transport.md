@@ -25,4 +25,4 @@ The multicomponent transport model (_COMPLEX_) computes the diffusion coefficien
 \nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \overrightarrow{V_j} - \overrightarrow{V_i}\right )+ ...
 \end{equation}
 ```
-where D_{ij} are the binary diffusion coefficients.
+where $$D_{ij}$$ are the binary diffusion coefficients.
