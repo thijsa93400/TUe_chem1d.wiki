@@ -14,7 +14,7 @@ The governing equations here are only solved along x-direction.
  \frac{\partial\rho}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u}{\partial x} = -\rho K,
 ```
 ```math
-\frac{\partial\rho Y_i}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u Y_i}{\partial x} = -\frac{1}{\sigma}\frac{\partial}{\partial x}\left(\sigma  \overrightarrow{V}_{i} Y_i\right) +\dot{\omega}_k -\rho K Y_i, \qquad \qquad\forall~~i~\in~[1,N_s-1]
+\frac{\partial\rho Y_i}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u Y_i}{\partial x} = -\frac{1}{\sigma}\frac{\partial}{\partial x}\left(\sigma  \overrightarrow{V}_{i} Y_i\right) +\dot{\omega}_i -\rho K Y_i, \qquad \qquad\forall~~i~\in~[1,N_s-1]
 ```
 ```math
  \frac{\partial\rho h}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u h}{\partial x} = \frac{1}{\sigma}\frac{\partial}{\partial x}(\sigma\frac{\lambda}{C_p}\frac{\partial h}{\partial x}) +\frac{1}{\sigma}\frac{\lambda}{C_p}\sum_{i=1}^{N_s}\left(\frac{1}{Le_i}-1\right)h_i\frac{\partial \sigma Y_i}{\partial x} -\rho K h,
