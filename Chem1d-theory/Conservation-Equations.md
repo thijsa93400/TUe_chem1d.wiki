@@ -1,8 +1,8 @@
 
-# Governinhg equations
-## General 
+# Governing equations
+## General conservation
 
-## Flamelet equations
+## Conservation in CHEM1D (flamelet equations)
 The governing equations here are only solved along x-direction. 
 ```math
  \frac{\partial\rho}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u}{\partial x} = -\rho K,
@@ -16,4 +16,4 @@ The governing equations here are only solved along x-direction.
 ```math
  \frac{\partial\rho K}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u K}{\partial x} = \frac{1}{\sigma}\frac{\partial}{\partial x}\left(\mu\frac{\partial \sigma K}{\partial x}\right)+ \rho_{ox}a^2 -\rho K^2.
 ```
-where $`\sigma=-\exp{(\kappa x)}`$, where $`\kappa`$ is curvature and $`\rho D_{im} = \lambda/c_p Le_k`$.
+$`\sigma=-\exp{(\kappa x)}`$, where $`\kappa`$ is curvature. $`\rho D_{im} = \lambda/c_p Le_k`$.
