@@ -6,8 +6,8 @@
 
 To set up a counterflow diffusion flame in CHEM1D, the following settings need to be applied:
 
-`[MODEL_FLAMETYPE]\\
-COUNTERFLOW`
+`[MODEL_FLAMETYPE]`
+`COUNTERFLOW`
 
 
 ## Example
