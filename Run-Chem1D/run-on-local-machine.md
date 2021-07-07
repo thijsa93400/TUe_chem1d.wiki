@@ -13,7 +13,7 @@ defaults.csf contains all the default input settings for the simulation. Users a
 <details><summary>Models</summary>
 [MODEL_FLAMETYPE]: physical configuration of flames, for more detail please visit XXX
 [MODEL_SIMULATIONTYPE]: Steady or unsteady flames. Transient simulation uses TIMEDEPENDENT; steady-state simulation uses STATIONARY
-[MODEL_TRANSPORT]:
+[MODEL_TRANSPORT]: for more detail please visit XXX
 </details>
 <details><summary>Time step control</summary>
 
