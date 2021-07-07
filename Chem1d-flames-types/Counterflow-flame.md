@@ -13,6 +13,12 @@ One question that might arise from the Figure is, _how can this multidimensional
 
 To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``'settings.csf'`` file.
 
+For steady-state simulations are setup using the option: 
+``` 
+[MODEL_SIMULATIONTYPE]                 
+STATIONARY
+``` 
+
 The counterflow flame with potential flow boundary conditions is denoted as: 
 ``` 
 [MODEL_FLAMETYPE]
@@ -69,7 +75,7 @@ The velocity of the right-side boundary (oxidizer) is calculated by imposing the
 ```math
 \rho_f u_f^2 = \rho_o u_o^2
 ```
-where $`f`$ and $`o`$ subscripts indicate the conditions at the fuel and oxidizer boundaries, respectively.
+where $`f`$ and $`o`$ subscripts indicate the conditions at the fuel and oxidizer boundaries, respectively. Boundary conditions related to the mixture fraction remain identical to the earlier counterflow flame case.
 
 
 ## Igniting counterflow flame
