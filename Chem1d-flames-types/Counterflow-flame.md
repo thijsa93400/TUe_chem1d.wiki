@@ -44,7 +44,7 @@ This example is the same as the **case2**. A non-premixed counterflow flame of m
 ![CounterFlowExample](uploads/ba359df9fd591f5309e362092146a990/CounterFlowExample.png)
 *Example of a steady counterflow flame*
 
-In the above figure, a typical flame structure of the counterflow flame is depicted. It can be seen that the composition of fuel and oxidizer are on opposite boundaries. Furthermore, the peak concentration of one of the product species ($`CO_\mathrm{2}`$) correlates with the highest temperature position. This region of high gradients indicates the location of the flame in the domain. 
+In the above figure, a typical flame structure of the counterflow flame is depicted. It can be seen that the composition of fuel and oxidizer are on opposite boundaries. Furthermore, the peak concentration of one of the product species ($`\mathrm{CO}_\mathrm{2}`$) correlates with the highest temperature position. This region of high gradients indicates the location of the flame in the domain. 
 
 ## Steady opposed-jet flame
 
