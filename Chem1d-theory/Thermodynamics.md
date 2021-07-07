@@ -1,4 +1,4 @@
-#Thermodynamic properties of gas mixtures
+# Thermodynamic properties of gas mixtures
 The specific heats at constant volume $`(c_v)`$ or at constant pressure $`(c_p)`$ of a gas mixture can be computed according to:
 ```math
 c_v = \frac{\delta e}{\delta T}\sum^{Ns}_{i=1}c_{v,i}Y_i
@@ -14,5 +14,5 @@ s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - Rln\frac{p}{p^0} =  
 ```
 The last term on the RHS is based on thermodynamics stating that entropy changes with a change in pressure: $`s_i`$ is defined at ambient pressure (= 101325[Pa]), and needs to be corrected for other pressures. It is common practice to use polynomial approximations for $`c_{v,i}`$, $`c_{p,i}`$, $`h_i`$ and $`s_i`$. Several polynomial definitions exist (amongst which the 7-coefficient and 9 coefficient NASA polynomials). In CHEM1D the 7-coefficient polynomial is used to reconstruct specific heats and (total) enthalpy of a single-species gas. For completeness, the 9-coefficient polynomials will also be presented. 
 
-#NASA 7-coefficient polynomials
+# NASA 7-coefficient polynomials
 For the specific heat at constant
