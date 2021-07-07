@@ -60,7 +60,13 @@ For this type of configuration, the distance between the fuel and oxidizer nozzl
 [GRID_RIGHTBOUNDARY]                    
 0.625
 ```
-Note that
+Since the plug flow boundary conditions are used, the inflow velocities of reactants need to be provided to close the problem. The inflow velocity (in cm/s) at the left-side boundary (generally fuel) can be specified using the option:
+```
+[BOUNDARY_INLETVELOCITY]               
+19.0246 
+```
+
+
 ## Igniting counterflow flame
 ### Step 1: the frozen solution
 It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
