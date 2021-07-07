@@ -65,7 +65,7 @@ Since the plug flow boundary conditions are used, the inflow velocities (hence t
 [BOUNDARY_INLETVELOCITY]               
 19.0246 
 ```
-The velocity of the oxidizer is calculated by imposing the momentum balance through the expression:
+The velocity of the right-side boundary (oxidizer) is calculated by imposing the momentum balance through the expression:
 ```math
 \rho_f u_f^2 = \rho_o u_o^2
 ```
