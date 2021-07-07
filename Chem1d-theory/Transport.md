@@ -15,7 +15,7 @@ with:
 \end{equation}
 ```
 
-The first term of Eq. (1) (REFERENCE MISSING) shows that diffusion of mass is caused by a concentration gradient and a pressure gradient. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
+Equations (1) and (2) (REFERENCE MISSING) show that diffusion of mass is caused by a by concentration gradients, temperature gradients and pressure gradients. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
 
 Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) (REFERENCE MISSING) is usually neglected. 
 
@@ -36,7 +36,7 @@ The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-speci
 \overrightarrow{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
 \end{equation}
 ```
-where:
+The mixture-averaged diffusion coefficient $`D_{im}`$ is given by:
 ```math 
 \begin{equation}
 D_{im}=\frac{\left ( 1-Y_i \right )}{\sum_{j\neq 1}^{N}\frac{X_j}{\mathcal{D}_{ij}}}
