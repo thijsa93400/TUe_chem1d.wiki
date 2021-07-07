@@ -5,10 +5,15 @@ Any Chem1d simulation requires the following input files
 ## defaults.csf
 defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. It is structured like: 
 <details><summary>Solver</summary>
-
+[SOLVER_CONVERGENCE]: convergence criteria \
+[SOLVER_MAXIMUMITERATIONS]: if the convergence criteria is not met, the solver will stop after this number of iterations.
+[SOLVER_DIFFERENTIALSCHEME]: numerical scheme for the derivatives
+[SOLVER_TIMEINTERGRATION]: integration scheme for time derivatives
 </details>
 <details><summary>Models</summary>
-
+[MODEL_FLAMETYPE]: physical configuration of flames, for more detail please visit XXX
+[MODEL_SIMULATIONTYPE]: Steady or unsteady flames. Transient simulation uses TIMEDEPENDENT; steady-state simulation uses STATIONARY
+[MODEL_TRANSPORT]:
 </details>
 <details><summary>Time step control</summary>
 
