@@ -1,3 +1,5 @@
+# Mass diffusion
+
 For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model. In Chem1d, the transport model can be defined using the option ```[MODEL_TRANSPORT]```.
 
 ## Multicomponent transport model
@@ -36,7 +38,7 @@ The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-speci
 \overrightarrow{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
 \end{equation}
 ```
-The mixture-averaged diffusion coefficient $`D_{im}`$ is given by:
+The mixture-averaged diffusion coefficient $`D_{im}`$ describes the diffusivityof the species in the mixture and is given by:
 ```math 
 \begin{equation}
 D_{im}=\frac{\left ( 1-Y_i \right )}{\sum_{j\neq 1}^{N}\frac{X_j}{\mathcal{D}_{ij}}}
@@ -105,3 +107,26 @@ which are fitted to values computed with more accurate models discussed previous
 
 ## Mixture averaged and constant Lewis numbers combined
 Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity (Eq. 6 and 7) and the Fickian diffusion flux to compute the diffusion coefficient (Eq. 10 and 11). 
+
+# Heat flux
+
+The heat flux is modeled by Eq. 14:
+```math 
+\begin{equation}
+\vec{q} = - \lambda\nabla T + \sum_{i=1}^{N_s}h_i\rho Y_i \vec{V}_i-RT\sum_{i=1}^{N}\frac{D_i^T}{X_iM_i}\vec{d}_j
+\end{equation}
+```
+The first term in Eq. 14 represents the well-known conduction heat transfer in the presence of a temperature gradient. The second term accounts for the heat flux through mass diffusion due to the different heat content of the various species. When the specific heats of all species are the same, this term is zero. The last term is the second-order heat flux due to the diffusion of mass, the Dufour effect.
+
+# Viscous forces
+In counterflow flames, it is important to take into account viscous forces. 
+
+The stress tensor $`\vec{\vec{\tau}}`$ is modeled the same as for a single-component Newtonian fluid.
+
+```math
+\begin{equation}
+\vec{\vec{\tau}}=-\eta\left [ \left ( \nabla\vec{v} \right )+\left ( \nabla\vec{v} \right )^T \right ]+\left ( \frac{2}{3}\eta-\kappa \right )\left ( \nabla\dot\vec{v} \right )\vec{\vec{I}}
+\end{equation}
+```
+
+with $`\eta`$ the dynamic viscosity of the mixture. The bulk viscosity coefficient $`\kappa`$ is neglected. 
