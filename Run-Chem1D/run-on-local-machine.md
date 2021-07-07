@@ -2,14 +2,33 @@ Any Chem1d simulation requires the following input files
 
 [[_TOC_]]
 
-To run chem1d, first change the working directory to where the input files are located \
-`cd path\to\working\directory` \
-and type \
-`./chem1d` \
-to run the simulation. If your system complains chem1d is not found, then type \
-`path\to\chem1d\binary` 
+To run chem1d, first make sure all the required files are set and present in the working directory. In you command prompt, change the current directory to where the input files are located 
+```
+cd path\to\working\directory
+``` 
+and type 
+```
+./chem1d
+``` 
+to run the simulation. If your system complains chem1d is not found, then type 
+```
+path\to\chem1d\binary
+``` 
+where `path\to\chem1d\binary` is the directory that your chem1d is installed. For installation of chem1d, please visit [Installing Chem1d](../Installing-Chem1d/Building-Chem1d). If you want to save the effort of typing path once and for all, add an `alias` in the bashrc file by
+```
+nano ~/.bashrc
+```
+add 
+```
+alias chem1d='path\to\chem1d\binary'
+```
+save the bashrc file and then in your command prompt
+```
+source ~/.bashrc
+```
+Now you can type `chem1d` to directly run the chem1d program.
 
-## defaults.csf<a name="defaults"></a>
+# defaults.csf<a name="defaults"></a>
 [defaults.csf](#defaults) contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings) is a better choice. \
 The options in defualts.csf are: 
 <details><summary>Solver</summary>
@@ -134,7 +153,7 @@ The options in defualts.csf are:
 
 </details>
 
-## settings.csf<a name="settings"></a>
+# settings.csf<a name="settings"></a>
 The entries of settings are the same as that in [defaults.csf](#defaults). The settings will be overwritten if specified. Usually, the frequent use settings can be changed here. For example, 
 - [MODEL_SIMULATIONTYPE]
 - [GRID_LEFTBOUNDARY]
@@ -144,10 +163,10 @@ The entries of settings are the same as that in [defaults.csf](#defaults). The s
 - [STRAINANDCURVATURE_STRAIN]
 - [MODEL_CHEMISTRY]
 
-## Chemical mechanism
+# Chemical mechanism
 The chemical mechanism file contains information about species and the coefficients to calculate reactions rate, thermophysical properties, and transport properties.
 The mechanism file should be converted using [Trot](https://gitlab.tue.nl/van-oijen/chem1d/-/wikis/tools/Trot) first. Chem1d does not support the native Chemkin format.
-## Lewis number
+# Lewis number
 In chem1d, diffusion of species is by default modeled by using mixture-averaged diffusion
 coefficients. We want to know what the effect is of assuming constant Lewis numbers. In
 order to do that we first have to determine the Lewis numbers. This is done by the code. It
@@ -164,7 +183,7 @@ all i). The Lewis numbers can be set to one for certain species by simply removi
 Lewis number file. If chem1d doesn’t find a species name in that file, it assumes a unity Lewis
 number for that species. So, if you create an empty Lewis number file, the Lewis numbers of
 all species will be set to one.
-## Initial solution
+# Initial solution
 This file will be the initial condition in an unsteady case, and it will be the initial guess for a steady case. 
 if no file is provided, chem1d creates a uniform initial solution itself.
 
