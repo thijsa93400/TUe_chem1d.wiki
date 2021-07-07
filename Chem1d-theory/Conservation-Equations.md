@@ -16,4 +16,4 @@ The governing equations here are only solved along x-direction.
 ```math
  \frac{\partial\rho K}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u K}{\partial x} = \frac{1}{\sigma}\frac{\partial}{\partial x}(\mu\frac{\partial \sigma K}{\partial x})+ \rho_{ox}a^2 -\rho K^2.
 ```
-$`\rho D = \lambda/c_p Le_i`$
+$`\rho D_{im} = \lambda/c_p Le_i`$
