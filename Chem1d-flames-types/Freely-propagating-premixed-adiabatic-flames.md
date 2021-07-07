@@ -13,7 +13,11 @@ Temp -50
 ```
 `[GRID_FIXEDPOINT]` defines the variable and the value at _x=0_. When a negative number is used for this option, the value at _x=0_ will be higher than the inlet value by the value specified and if the value is positive then the absolute value will be selected at _x=0_.
 
+### Considerations
+
+For adiabatic flames the domain must be long enough such that there is sufficient length for 
+
 <figure>
-<img src="../uploads/Free_flame_H2.png" alt="Trulli" style="width:100%">
-<figcaption align = "center"><i>Fig.1 : An example for adiabatic freely propagating premixed flames. Here a hydrogen flame of equivalence ratio of 1.4 with inlet temperature 300K is shown.</b></figcaption>
+<div style="text-align:center"><img src="../uploads/Free_flame_H2.png" style="width:75%"/>
+<figcaption align = "center" style="width:75%"><i>Fig.1 : An example for adiabatic freely propagating premixed flames. Here a hydrogen flame of equivalence ratio of 1.4 with inlet temperature 300K is shown.</b></figcaption>
 </figure>
