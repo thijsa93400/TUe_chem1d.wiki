@@ -6,7 +6,7 @@ in the HPC cluster:
 in the new cluster :
 `qsub RunCHEM1D.run`
 
-after submitting your job to the cluster, your job goes to the queue and will be started automatically as soon as it finds required computational resources from the supercomputer cluster.
+after submitting your job to the cluster, your job goes to the queue and will be started automatically as soon as it finds the required computational resources from the supercomputer cluster.
 the typical contents of the job script file look like this:
 
 ```
@@ -32,9 +32,9 @@ the first line makes the shell run the commands that follow
 the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed
 
 
-in new cluster :
+in the new cluster :
 
-it is similar to HPC cluster but the lines start with #PBS
+it is similar to the HPC cluster but the lines start with #PBS
 
 
 
@@ -51,7 +51,7 @@ it is similar to HPC cluster but the lines start with #PBS
 
 
 -N specifies the name of the job
--j oe is usd to ask both of error and output file to be written
-#PBS -l nodes=1:ppn=1   is used to specify how many nodes and processors are needed 
-#PBS -l walltime=44:00:00 specifies the approximate time needed for the job
+`-j oe` is usd to ask both of error and output file to be written
+`#PBS -l nodes=1:ppn=1`   is used to specify how many nodes and processors are needed 
+`#PBS -l walltime=44:00:00` specifies the approximate time needed for the job
 
