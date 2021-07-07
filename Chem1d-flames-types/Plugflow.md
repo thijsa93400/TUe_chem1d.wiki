@@ -14,3 +14,8 @@ When investigating iron combustion this model can also be used to simulate drop 
 This model should not be used to compute burning rates, but it is useful for the investigation of transient freely propagating flames.
 
 Technically it is not an accurate resemblance of a _PLUGFLOW_ as diffusion is considered here. 
+
+```math
+c_v = \frac{1}{2}
+c_p = \frac{3}{4}
+```
