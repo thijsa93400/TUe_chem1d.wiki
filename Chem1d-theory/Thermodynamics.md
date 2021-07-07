@@ -22,6 +22,7 @@ The last term on the RHS is based on thermodynamics stating that entropy changes
 For the specific heat at constant volume ($`c_{v,i}`$) the following polynomial is to be used:
 ```math
 c_{v,i} = (\frac{R}{M_i})[(a_{1,i}-1) + a_{2,i}T + a_{3,i}T^2 + a_{4,i}T^3 + a_{5,i}T^4]
+\label{eq:test}
 ```
 For the specific heat at constant pressure ($`c_{p,i}`$) the following polynomial is to be used:
 ```math
