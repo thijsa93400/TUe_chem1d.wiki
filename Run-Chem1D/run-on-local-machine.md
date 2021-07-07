@@ -2,8 +2,15 @@ Any Chem1d simulation requires the following input files
 
 [[_TOC_]]
 
-## defaults.csf
-defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. \
+To run chem1d, first change the working directory to where the input files are located \
+`cd path\to\working\directory` \
+and type \
+`./chem1d` \
+to run the simulation. If your system complains chem1d is not found, then type \
+`path\to\chem1d\binary` 
+
+## defaults.csf<a name="defaults"></a>
+[defaults.csf](#defaults) contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings) is a better choice. \
 The options in defualts.csf are: 
 <details><summary>Solver</summary>
 
@@ -18,11 +25,11 @@ The options in defualts.csf are:
 </details>
 <details><summary>Models</summary>
 
-[MODEL_FLAMETYPE]: physical configuration of flames, for more detail please visit XXX.
+[MODEL_FLAMETYPE]: physical configuration of flames, for more detail please visit [Burner stabilized flames](../Chem1d-flames-types/Burner-stabilized-flames), [Counterflow flame](../Chem1d-flames-types/Counterflow-flame), [Freely propagating premixed adiabatic flames](../Chem1d-flames-types/Freely-propagating-premixed-adiabatic-flames), or [Plugflow](../Chem1d-flames-types/Plugflow).
 
 [MODEL_SIMULATIONTYPE]: steady or unsteady flames. Transient simulation uses TIMEDEPENDENT; steady-state simulation uses STATIONARY.
 
-[MODEL_TRANSPORT]: species transport model, for more detail please visit XXX
+[MODEL_TRANSPORT]: species transport model, for more detail please visit [Transport](../Chem1d-theory/Transport)
 [MODEL_THERMALDIFFUSION]: toggle for thermal diffusion.
 
 [MODEL_CHEMISTRY]: detailed or FGM chemistry. If FGM is used, please also include FGM table in the folder.
@@ -126,8 +133,8 @@ The options in defualts.csf are:
 
 </details>
 
-## settings.csf
-The entries of settings are the same as that in [defaults.csf](#defaults.csf). The settings will be overwritten if specified. Usually, the frequent use settings can be changed here. For example, 
+## settings.csf<a name="settings"></a>
+The entries of settings are the same as that in [defaults.csf](#defaults). The settings will be overwritten if specified. Usually, the frequent use settings can be changed here. For example, 
 - [MODEL_SIMULATIONTYPE]
 - [GRID_LEFTBOUNDARY]
 - [GRID_RIGHTBOUNDARY] 
@@ -136,7 +143,7 @@ The entries of settings are the same as that in [defaults.csf](#defaults.csf). T
 - [STRAINANDCURVATURE_STRAIN]
 - [MODEL_CHEMISTRY]
 
-## chemical mechanism
+## Chemical mechanism
 The chemical mechanism file contains information about species and the coefficients to calculate reactions rate, thermophysical properties, and transport properties.
 The mechanism file should be converted using [Trot](https://gitlab.tue.nl/van-oijen/chem1d/-/wikis/tools/Trot) first. Chem1d does not support the native Chemkin format.
 ## Lewis number
@@ -144,7 +151,7 @@ In chem1d, diffusion of species is by default modeled by using mixture-averaged 
 coefficients. We want to know what the effect is of assuming constant Lewis numbers. In
 order to do that we first have to determine the Lewis numbers. This is done by the code. It
 fits constant values to the mixture-averaged ones, which vary with x. Run chem1d with the
-output option LEWIS at [POSTPROCESSING OUTPUTFILES] in defaults.csf turned ON. A file
+output option LEWIS at [POSTPROCESSING OUTPUTFILES] in [defaults.csf](#defaults) turned ON. A file
 lewis.dat will be written which contains the Lewis numbers. 
 
 Now we can use these Lewis numbers by changing the transport model option [MODEL
@@ -161,4 +168,4 @@ This file will be the initial condition in an unsteady case, and it will be the 
 if no file is provided, chem1d creates a uniform initial solution itself.
 
 [PREPROCESSING_STARTSOLUTIONFILE] 
-in the setting.csf, this entry should be changed to the name of the initial solution file we use.
+in the [setting.csf](#settings), this entry should be changed to the name of the initial solution file we use.
