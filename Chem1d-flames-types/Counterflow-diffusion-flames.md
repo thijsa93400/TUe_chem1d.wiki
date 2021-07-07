@@ -55,6 +55,12 @@ This example is the same as the **case2**. A non-premixed counterflow flame of m
 
 In the above figure, a typical flame structure of the counterflow flame is depicted. It can be seen that the composition of fuel and oxidizer are on opposite boundaries. Furthermore, the peak concentration of one of the product species ($`\mathrm{CO}_\mathrm{2}`$) correlates with the highest temperature position. This region of high gradients indicates the location of the flame in the domain. 
 
+## Steady counterflow burner in cylinderical domain
+
+
+
+
+
 ## Steady opposed-jet flame
 
 In this configuration, plug flow type boundary conditions are employed. In other words, $`K\!=\!0`$ at the fuel and oxidizer boundaries. This flame configuration can be simulated using the option:
