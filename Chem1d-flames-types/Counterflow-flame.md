@@ -1,6 +1,6 @@
 # Counter Flow Flames Description
 Counterflow flames, as the name suggests, are the flames formed during the encounter of two opposite jets, which can be mixed or non-premixed. 
-Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit predictable behavior.
+Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential for fundamental studies as they exhibit predictable behavior.
 
 ![Jeroen-CF-Flame](uploads/491f6a185307b29914c663627cc003f2/Jeroen-CF-Flame.png)
 *Schematic overview of the premixed counterflow configuration. The gray regions indicate the flame fronts. The curved lines indicate the flow direction. Source: J. van Oijen (2002)*
