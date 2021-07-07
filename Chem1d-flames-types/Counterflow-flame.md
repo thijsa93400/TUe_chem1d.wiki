@@ -1,4 +1,4 @@
-### Counter Flow Flames Description
+## Counter Flow Flames Description
 Counterflow flames, as the name suggests, are the flames formed during the encounter of two opposite jets, which can be mixed or non-premixed. 
 Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit predictable behavior.
 
@@ -42,7 +42,7 @@ The governing equations for the steady-state flame are solved by specifying the 
 [MODEL_SIMULATIONTYPE]
 STATIONARY
 ```
-# Example
+### Example
 This example is the same as the **case2**. A non-premixed counterflow flame of methane 
 
 ![CounterFlowExample](uploads/ba359df9fd591f5309e362092146a990/CounterFlowExample.png)
@@ -51,14 +51,14 @@ This example is the same as the **case2**. A non-premixed counterflow flame of m
 In the previous figure, the behavior of some of the most important variables is depicted. It can be seen that the composition of fuel and oxidizer is opposite, and that the highest concentration of one of the product species ($CO_2$) correlates with the highest temperature. This region of high gradients is where the flame is located in the domain. 
 
 ## Igniting couterflow flame
-# Step 1: the frozen solution
+### Step 1: the frozen solution
 It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
 ```
 [MODEL_CHEMISTRY]
 FROZEN
 ```
 The solution shall be then used as the initialization of the igniting flame in another folder.
-# Step 2: the igniting flame solution
+### Step 2: the igniting flame solution
 The initialization file is declared by stating a name (e.g. yistart.dat) in "PREPROCESSING_STARTSOLUTIONFILE":
 ```
 [PREPROCESSING_STARTSOLUTIONFILE]
@@ -74,8 +74,10 @@ TIMEDEPENDENT
 [TIMESTEPPER_OUTPUTSTEP]
 5
 ```
-This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output. 
+This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output.
+
+### Example 
 The following figure is typical igniting progress of $`n`$-dodecane.
 ![ignition](uploads/2032365420e579269290384953509169/ignition.png)
-*Example of a igniting counterflow flame*
-The arrow with dashed-dotted line indicates the maximum temperature development during the combustion process. 
+*Example of an igniting counterflow flame*
+The arrow with a dashed-dotted line indicates the maximum temperature development during the combustion process. 
