@@ -1,5 +1,8 @@
 
 ## General conservation
+```math
+ \frac{\partial\rho}{\partial t}+\frac{\partial\rho u}{\partial x} = 0,
+```
 
 ## Conservation in CHEM1D (flamelet equations)
 The governing equations here are only solved along x-direction. 
