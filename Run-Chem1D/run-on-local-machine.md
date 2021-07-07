@@ -85,7 +85,7 @@ The options in defualts.csf are:
 
 [BOUNDARY_MASSFLOW]: specifices the mass flow at the boundary, only for burner-stabilized flames.
 
-[BOUNDARY_INLETVELOCITY]: specifices the mass flow at the boundary, only for burner-stabilized flames.
+[BOUNDARY_INLETVELOCITY]: specifices the velocity at the boundary, only for burner-stabilized flames.
 
 [BOUNDARY_EQUIVALENCERATIO]: specifies, respectively, the left and right boundaries' equivalence ratio. 
 
