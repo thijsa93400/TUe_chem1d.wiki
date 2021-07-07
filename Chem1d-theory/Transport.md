@@ -1,4 +1,4 @@
-For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model.
+For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model. In Chem1d, the transport model can be defined using the option ```[MODEL_TRANSPORT]```.
 
 ## Multicomponent transport model
 The species diffusion velocity $`\overrightarrow{V_i}`$ is modeled by:
