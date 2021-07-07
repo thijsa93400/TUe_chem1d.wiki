@@ -44,7 +44,7 @@ In the setup file, the option to specify $`a`$ is:
 [STRAINANDCURVATURE_STRAIN]          
 120
 ```
-In this configuration, flame stagnation plane (position at which $`u\!=\!0`$) is fixed at $`x\!=\!0`$. Therefore, the domain dimensions do not carry any physical meaning. However, the domain should be sufficiently large to capture the flame structure without the interference of boundaries.
+In this configuration, the flame stagnation plane (position at which $`u\!=\!0`$) is fixed at $`x\!=\!0`$. Therefore, the domain dimensions do not carry any physical meaning. However, the domain should be sufficiently large to capture the flame structure without the interference of boundaries.
 
 
 ### Example
