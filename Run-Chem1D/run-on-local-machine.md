@@ -22,10 +22,32 @@ It is structured like:
 [MODEL_RADIATION]: switch for radiation model.
 </details>
 <details><summary>Time step control</summary>
-
+[TIMESTEPPER_INITIALTIMESTEP]           => Typical value 1.0e-6
+1.0E-03
+[TIMESTEPPER_MINIMUMTIMESTEP]           => Typical value 1.0e-10
+1.0E-12
+[TIMESTEPPER_MAXIMUMTIMESTEP]           => Typical value 1.0e-4
+1.0E-03
+[TIMESTEPPER_MAXSIMULATIONTIME]         => Typical value 1.0
+0.5+00
+[TIMESTEPPER_OUTPUTSTEP]                => Typical value 100
+100
 </details>
 <details><summary>Boundary</summary>
-
+[BOUNDARY_MASSFLOW]                     => Only for burnerstabilized flames
+0.0
+[BOUNDARY_INLETVELOCITY]                => Only for burnerstabilized flames
+12.0
+[BOUNDARY_EQUIVALENCERATIO]             => left and right equivalence ratio
+1.000   0.000
+[BOUNDARY_MIXTUREFRACTION]              => left and right mixture fraction
+1.000   0.000
+[BOUNDARY_INLETTEMPERATURE]             => fuel and oxidizer temperature
+300.0   300.0
+[BOUNDARY_INLETPRESSURE]                => pressure
+1.013250E5
+[BOUNDARY_MIXTURECALCULATION]           => Options: EQUIVALENCERATIO, MIXTUREFRACTION, MOLE, MASS, CONC
+MIXTUREFRACTION
 </details>
 <details><summary>Gas mixture</summary>
 
