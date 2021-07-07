@@ -17,5 +17,7 @@ Technically it is not an accurate resemblance of a _PLUGFLOW_ as diffusion is co
 
 ```math
 c_v = \frac{1}{2}
+```
+```math
 c_p = \frac{3}{4}
 ```
