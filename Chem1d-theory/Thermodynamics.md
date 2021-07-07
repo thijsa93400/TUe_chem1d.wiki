@@ -11,7 +11,7 @@ in which $`c_{v,i}`$ and $`c_{p,i}`$ denote the specific heats of individual spe
 ```math
 h = \sum^{N_s}_{i=1}[h^0_i + \int c_{p,i}dT]Y_i
 ```
-in which the first term on the RHS $`(h^0_i)`$ denotes the reference enthalpy of species $`i`$ and the second term on the RHS denotes the thermal contribution tot the total enthalpy. Entropy is of interest when CE and reverse rtes of chemical reactions are to be computed, and is defined as:
+in which the first term on the RHS $`(h^0_i)`$ denotes the reference enthalpy of species $`i`$ and the second term on the RHS denotes the thermal contribution tot the total enthalpy. Entropy is of interest when CE and reverse rates of chemical reactions are to be computed, and is defined as:
 
 ```math
 s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - R\mathrm{ln}\frac{p}{p^0} =  \sum^{N_s}_{i=1}s_iY_i-(\frac{R}{M})\mathrm{ln}\frac{p}{p^0}
@@ -31,7 +31,9 @@ Total enthalpy is constructed by the following polynomial, in which the
 ```math
 h_i = (\frac{R}{M_i})[a_{1,i}T + \frac{a_{2,i}}{2}T^2 + \frac{a_{3,i}}{3}T^3 + \frac{a_{4,i}}{4}T^4 + \frac{a_{5,i}}{5}T^5 + a_{6,i}]
 ```
-Finally, entropy is computed using expression:
+Finally, entropy is computed using expression: 
 ```math
+\begin{equation}
 s_i = (\frac{R}{M_i})[a_{1,i}\mathrm{ln}T + a_{2,i}T + \frac{a_{3,i}}{2}T^2 + \frac{a_{4,i}}{3}T^3 + \frac{a_{5,i}}{4}T^4 + a_{7,i}]
+\end{equation} 
 ```
