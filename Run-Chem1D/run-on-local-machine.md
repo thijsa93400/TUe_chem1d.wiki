@@ -3,7 +3,10 @@ Any Chem1d simulation requires the following input files
 [[_TOC_]]
 
 ## defaults.csf
-defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. It is structured like: 
+defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. 
+
+## settings.csf
+It is structured like: 
 <details><summary>Solver</summary>
 [SOLVER_CONVERGENCE]: convergence criteria \
 [SOLVER_MAXIMUMITERATIONS]: if the convergence criteria is not met, the solver will stop after this number of iterations.
@@ -36,9 +39,6 @@ defaults.csf contains all the default input settings for the simulation. Users a
 <details><summary>Others</summary>
 
 </details>
-
-## settings.csf
-settings.csf 
 ## chemical mechanism
 
 ## Lewis number
