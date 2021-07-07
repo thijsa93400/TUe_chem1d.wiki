@@ -5,9 +5,11 @@ c_v = \frac{\delta e}{\delta T}\sum^{Ns}_{i=1}c_{v,i}Y_i
 ```
 ```math
 c_p = \frac{\delta h}{\delta T}= \sum^{N_s}_{i=1}c_{p,i}Y_i = c_v + (\frac{R}{M})
+```
 in which $`c_{v,i}`$ and $`c_{p,i}`$ denote the specific heats of individual species and $`R`$ denotes the universal gas constant ($`\approx`$ 8.3145 [J/mole/K]). These specific heats only depend on temperature (dependencies on other parameters such as pressure can generally be neglected). The total enthalpy (chemical + thermal) is defined by:
 ```math
 h = \sum^{N_s}_{i=1}[h^0_i + \intc_{p,i}dT]Y_i
+```
 in which the first term on the RHS $`(h^0_i)`$ denotes the reference enthalpy of species $`i`$ and the second term on the RHS denotes the thermal contribution tot the total enthalpy. Entropy is of interest when CE and reverse rtes of chemical reactions are to be computed, and is defined as:
 ```math
 s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - Rln\frac{p}{p^0} =  \sum^{N_s}_{i=1}s_iY_i-(\frac{R}{M})ln\frac{p}{p^0}
