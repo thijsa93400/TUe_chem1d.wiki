@@ -1,15 +1,18 @@
-### Counter Flow Flames Description
+# Counter Flow Flames Description
 Counterflow flames, as the name suggests, are the flames formed during the encounter of two opposite jets, which can be mixed or non-premixed. 
 Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit predictable behavior.
 
 ![Jeroen-CF-Flame](uploads/491f6a185307b29914c663627cc003f2/Jeroen-CF-Flame.png)
+
 *Schematic overview of the premixed counterflow configuration. The gray regions indicate the flame fronts. The curved lines indicate the flow direction. Source: J. van Oijen (2002)*
 
 One question that might arise from the Figure is, _how can this multidimensional system be represented by a one-dimensional model?_ and the answer is found in the essence of counterflow flames: **stretch**. Stretch is the phenomenon that makes counterflow flames such a relevant canonical type of flame as it can represent many other types of flames by varying the stretch rate. See **Link to the theory here**
 
-## Important settings
+# Important settings
 
-To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the 'settings.csf' file.
+## Steady counterflow flame
+
+To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``'settings.csf'`` file.
 
 The counterflow flame with potential flow boundary conditions is denoted as: 
 ``` 
@@ -35,11 +38,43 @@ In the setup file, the option to specify $`a`$ is:
 ```
 [STRAINANDCURVATURE_STRAIN]          
 120
-``` 
-## Example
+```
+### Example
 This example is the same as the **case2**. A non-premixed counterflow flame of methane 
 
 ![CounterFlowExample](uploads/ba359df9fd591f5309e362092146a990/CounterFlowExample.png)
 *Example of a steady counterflow flame*
 
-In the previous figure, the behavior of some of the most important variables is depicted. It can be seen that the composition of fuel and oxidizer is opposite, and that the highest concentration of one of the product species ($CO_2$) correlates with the highest temperature. This region of high gradients is where the flame is located in the domain. 
+In the above figure, a typical flame structure of the counterflow flame is depicted. It can be seen that the composition of fuel and oxidizer are on opposite boundaries. Furthermore, the peak concentration of one of the product species ($`CO_\mathrm{2}`$) correlates with the highest temperature position. This region of high gradients indicates the location of the flame in the domain. 
+
+## Steady opposed-jet flame
+
+
+
+## Igniting couterflow flame
+# Step 1: the frozen solution
+It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
+```
+[MODEL_CHEMISTRY]
+FROZEN
+```
+The solution shall be then used as the initialization of the igniting flame in another folder.
+# Step 2: the igniting flame solution
+The initialization file is declared by stating a name (e.g. yistart.dat) in "PREPROCESSING_STARTSOLUTIONFILE":
+```
+[PREPROCESSING_STARTSOLUTIONFILE]
+yistart.dat
+```
+The transient governing equations are solved by specifying the following in ``settings.csf``:
+```
+[MODEL_SIMULATIONTYPE]
+TIMEDEPENDENT
+```
+"TIMESTEPPER_OUTPUTSTEP" is used to declare the frequency of outputting time instances:
+```
+[TIMESTEPPER_OUTPUTSTEP]
+5
+```
+This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output. 
+The following figure is typical igniting progress.
+![ignition](uploads/2032365420e579269290384953509169/ignition.png)

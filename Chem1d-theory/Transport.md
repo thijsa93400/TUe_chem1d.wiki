@@ -1,9 +1,10 @@
-Chem1d can use several models to compute mass and thermal diffusion. 
+For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model.
 
-The species diffusion velocity is modeled by:
+## Multicomponent transport model
+The species diffusion velocity $`\overrightarrow{V_i}`$ is modeled by:
 ```math 
 \begin{equation}
-\overrightarrow{V_i}=\frac{1}{X_i\overline{M}}\sum_{j=1}^{N_s}M_jD_{ij}\overrightarrow{d_i}-\frac{D_i^T}{\rho Y_iT}\nabla T
+\overrightarrow{V_i}=\frac{1}{X_i\overline{M}}\sum_{j=1}^{N_s}M_j\mathcal{D}_{ij}\overrightarrow{d_i}-\frac{D_i^T}{\rho Y_iT}\nabla T
 \end{equation}
 ```
 
@@ -14,15 +15,93 @@ with:
 \end{equation}
 ```
 
-The first term of Eq. (1) (REFERENCE MISSING) shows that diffusion of mass is caused by a concentration gradient and a pressure gradient. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
+Equations (1) and (2) (REFERENCE MISSING) show that diffusion of mass is caused by a by concentration gradients, temperature gradients and pressure gradients. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
 
 Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) (REFERENCE MISSING) is usually neglected. 
 
-## Multicomponent transport model
-The multicomponent transport model (_COMPLEX_) computes the diffusion coefficients D_{ij} and D_{i}^{T} using the Stefan-Maxwell equation: 
+The multicomponent transport model (_COMPLEX_) computes the diffusion coefficients $`\mathcal{D}_{ij}`$ and $`D_{i}^{T}`$ using the Stefan-Maxwell equation: 
 ```math 
 \begin{equation}
 \nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \overrightarrow{V_j} - \overrightarrow{V_i}\right )+ ...
 \end{equation}
 ```
-where $D$ are the binary diffusion coefficients.
+where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients.
+
+Solving the Stefan-Maxwell equations to find the diffusion fluxes is computationally expensive. Therefore, other approximations have been proposed.
+
+## Mixture averaged transport model
+The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-species approximation diffusion fluxes:
+```math 
+\begin{equation}
+\overrightarrow{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
+\end{equation}
+```
+The mixture-averaged diffusion coefficient $`D_{im}`$ is given by:
+```math 
+\begin{equation}
+D_{im}=\frac{\left ( 1-Y_i \right )}{\sum_{j\neq 1}^{N}\frac{X_j}{\mathcal{D}_{ij}}}
+\end{equation}
+```
+
+The mixture conductivity $`\lambda`$ is computed using the semi-empirical formula of Mathur:
+```math 
+\begin{equation}
+\lambda = \frac{1}{2}\left [ \sum_{i=1}^{N}X_i\lambda_i + \left ( \sum_{i=1}^{N}\frac{Xi}{\lambda_i} \right )^{-1} \right ]
+\end{equation}
+```
+
+The mixture viscosity $`\eta`$ is computed with the approximate expression of Wilke:
+```math 
+\begin{equation}
+\eta = \sum_{i=1}^{N_s}\frac{\eta_i}{1+X_i^{-1}\sum_{j=1,j\neq i}^{N_s}X_j\Phi_{ij}}
+\end{equation}
+```
+
+where
+```math 
+\begin{equation}
+\Phi_{ij}=\frac{1}{\sqrt{8}}\left ( 1+\frac{M_i}{M_j} \right )^{-1/2}\left [ 1+\left (  \frac{\eta_i}{\eta_j}\right )^{1/2}\left ( \frac{M_j}{M_i} \right )^{1/4} \right ]^2
+\end{equation}
+```
+
+## Constant Lewis numbers
+A further simplification of the transport model can be realized by using a constant Lewis number
+approximation (_LEWIS_). The mass diffusion is then given by:
+```math 
+\begin{equation}
+V_i = -\frac{D_{im}}{Y_i}\nabla Y_i
+\end{equation}
+```
+
+with 
+```math 
+\begin{equation}
+D_{im} = \frac{\lambda}{\rho Le_i c_p}
+\end{equation}
+```
+
+This makes the calculation of the binary diffusion coefficients unnecessary. 
+
+The Lewis numbers are computed using the local Fickian diffusion flux $`J_i^F`$, as follows: 
+```math 
+\begin{equation}
+Le_i = -\frac{\nabla Y_i}{J_i^F}\frac{\lambda}{c_p}
+\end{equation}
+```
+In this equation, $`Le_i`$ varies spatially. The spatial average of the local $`Le_i`$ weighted with the diffusion flux gives the constant Lewis numbers. 
+
+The computation of the species conductivity and viscosity is avoided by using the following functions:
+```math 
+\begin{equation}
+\frac{\lambda}{c_p}= A_1\left ( \frac{T}{T_0} \right )^{b_1}
+\end{equation}
+```
+```math 
+\begin{equation}
+\frac{\eta}{c_p}= A_2\left ( \frac{T}{T_0} \right )^{b_2}
+\end{equation}
+```
+which are fitted to values computed with more accurate models discussed previously (this can be done with the postprocessing script named _fittransport.m_). 
+
+## Mixture averaged and constant Lewis numbers combined
+Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity (Eq. 6 and 7) and the Fickian diffusion flux to compute the diffusion coefficient (Eq. 10 and 11). 
