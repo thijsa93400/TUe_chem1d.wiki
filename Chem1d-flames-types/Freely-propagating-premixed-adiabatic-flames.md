@@ -1,0 +1,14 @@
+CHEM1D can simulate premixed adiabatic flames using the keyword `[FREE]`. An inflow boundary condition is used on the left of the domain, which balances the massflow in such a way that at _x=0_ the value of a selected variable is at a secified value. An outflow boundary condition is implemented at the right of the domain. This flame type can be used to compute fundamental flame parameters such as flame speed, mass burning rate, flame thickness etc.
+
+### Settings
+```code
+[MODEL_FLAMETYPE]
+FREE
+
+[MODEL_SIMULATIONTYPE]
+STATIONARY
+
+[GRID_FIXEDPOINT]
+Temp -50
+```
+`[GRID_FIXEDPOINT]` defines the variable and the value at _x=0_. When a negative number is used for this option, the value at _x=0_ will be higher than the inlet value by the value specified and if the value is positive then the absolute value will be selected at _x=0_.
