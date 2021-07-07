@@ -2,8 +2,8 @@ Any Chem1d simulation requires the following input files
 
 [[_TOC_]]
 
-# defaults.csf
-defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](settings.csf) is a better choice. It is structured like: 
+## defaults.csf
+defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. It is structured like: 
 <details><summary>Solver</summary>
 
 </details>
@@ -32,9 +32,9 @@ defaults.csf contains all the default input settings for the simulation. Users a
 
 </details>
 
-# settings.csf
+## settings.csf
 settings.csf 
-# chemical mechanism
+## chemical mechanism
 
-# Lewis number
-# Initial guess
+## Lewis number
+## Initial guess
