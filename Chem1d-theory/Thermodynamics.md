@@ -14,7 +14,7 @@ h = \sum^{N_s}_{i=1}[h^0_i + \int c_{p,i}dT]Y_i
 in which the first term on the RHS $`(h^0_i)`$ denotes the reference enthalpy of species $`i`$ and the second term on the RHS denotes the thermal contribution tot the total enthalpy. Entropy is of interest when CE and reverse rtes of chemical reactions are to be computed, and is defined as:
 
 ```math
-s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - Rln\frac{p}{p^0} =  \sum^{N_s}_{i=1}s_iY_i-(\frac{R}{M})ln\frac{p}{p^0}
+s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - R\mathrm{ln}\frac{p}{p^0} =  \sum^{N_s}_{i=1}s_iY_i-(\frac{R}{M})ln\frac{p}{p^0}
 ```
 The last term on the RHS is based on thermodynamics stating that entropy changes with a change in pressure: $`s_i`$ is defined at ambient pressure (= 101325 [Pa]), and needs to be corrected for other pressures. It is common practice to use polynomial approximations for $`c_{v,i}`$, $`c_{p,i}`$, $`h_i`$ and $`s_i`$. Several polynomial definitions exist (amongst which the 7-coefficient and 9 coefficient NASA polynomials). In CHEM1D the 7-coefficient polynomial is used to reconstruct specific heats and (total) enthalpy of a single-species gas. For completeness, the 9-coefficient polynomials will also be presented.
 
