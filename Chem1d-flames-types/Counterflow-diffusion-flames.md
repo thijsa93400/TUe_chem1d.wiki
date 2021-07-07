@@ -92,7 +92,7 @@ The velocity of the right-side boundary (oxidizer) is calculated by imposing the
 where $`f`$ and $`o`$ subscripts indicate the conditions at the fuel and oxidizer boundaries, respectively. Boundary conditions related to the mixture fraction remain identical to the earlier counterflow flame case.
 
 
-## Igniting counterflow flame
+## Unsteady igniting counterflow flame
 ### Step 1: the frozen solution
 It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
 ```
