@@ -30,6 +30,7 @@ The options in defualts.csf are:
 [MODEL_SIMULATIONTYPE]: steady or unsteady flames. Transient simulation uses TIMEDEPENDENT; steady-state simulation uses STATIONARY.
 
 [MODEL_TRANSPORT]: species transport model, for more detail please visit [Transport](../Chem1d-theory/Transport)
+
 [MODEL_THERMALDIFFUSION]: toggle for thermal diffusion.
 
 [MODEL_CHEMISTRY]: detailed or FGM chemistry. If FGM is used, please also include FGM table in the folder.
