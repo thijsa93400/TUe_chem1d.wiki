@@ -103,7 +103,7 @@ The computation of the species conductivity and viscosity is avoided by using th
 \frac{\eta}{c_p}= A_2\left ( \frac{T}{T_0} \right )^{b_2}
 \end{equation}
 ```
-which are fitted to values computed with more accurate models discussed previously (this can be done with the postprocessing script named _fittransport.m_). 
+which are fitted to values computed with more accurate models discussed previously (this can be done with the postprocessing script named _fittransport.m_). The values of the conductivity and viscosity coefficients can be changed in Chem1d using the option ```[LEWIS_LAMBDACP]``` and ```[LEWIS_ETACP]```, respectively.
 
 ## Mixture averaged and constant Lewis numbers combined
 Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity, according to Equations (6) and (7) and the Fickian diffusion flux to compute the diffusion coefficient, according to Equations (10) and (11). 
