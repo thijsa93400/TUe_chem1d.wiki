@@ -39,14 +39,16 @@ The properties of the burner are set using the following keywords:
 [SOLID_TSURROUNDINGS]              => Surrounding temperature for radiation (K)
 293.0
 ```
+For historical reasons the burner thickness is called L<sub>CERAMIC</sub>. Make sure that the computational domain starts upstream of the burner: `GRID_LEFTBOUNDARY` < -`SOLID_LCERAMIC`.
+
 The modeling of the burner temperature is set as explained above:
 ```
-[SOLID_TWALL]                      => Burner temperature
+[SOLID_TWALL]                      => Burner temperature (K)
 -300.0
 ```
 Finally, the inlet velocity is set:
 ```
-[BOUNDARY_INLETVELOCITY]           => (cm/s)
+[BOUNDARY_INLETVELOCITY]           => Inlet velocity (cm/s)
 35.0
 ```
 Note that the inlet velocity should be lower than the adiabatic flame speed.
