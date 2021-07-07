@@ -10,4 +10,7 @@ The porous burner is located between $`x=-L`$ and $`x=0`$. There are three diffe
 2. When a positive is given ($`T_\mathrm{wall} > 0`$), the burner is modeled as isothermal, $`T_\mathrm{burner} = T_\mathrm{wall}`$, but with a finite heat transfer rate. This means that the gas temperature follows from the enthalpy equation, which is extended with a volumetric heat transfer term, $`Q = \alpha (T_\mathrm{gas} - T_\mathrm{burner})`$.
 3. When $`T_\mathrm{wall}`$ is set to zero, conjugate heat transfer is included and a heat equation is solved for the burner temperature. At both ends of the burner, surface radiation to the environment is included. 
 
-The properties of the burner (length, porosity, density, heat capacity, conductivity, emissivity) are set using the `[SOLID_*]` keywords.
+The properties of the burner (length, porosity, density, heat capacity, conductivity, emissivity, heat transfer coefficient, specific surface) are set using the `[SOLID_*]` keywords.
+
+# Example settings
+As an example
