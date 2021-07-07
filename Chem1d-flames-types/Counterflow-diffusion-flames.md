@@ -1,4 +1,4 @@
-# Counter Flow Flames Description
+# General description
 Counterflow flames, as the name suggests, are the flames formed during the encounter of two opposite jets, which can be mixed or non-premixed. 
 Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit predictable behavior.
 
@@ -7,9 +7,9 @@ Due to the nature of the flow, a flame will form in between the two jets as they
 
 One question that might arise from the Figure is, _how can this multidimensional system be represented by a one-dimensional model?_ and the answer is found in the essence of counterflow flames: **stretch**. Stretch is the phenomenon that makes counterflow flames such a relevant canonical type of flame as it can represent many other types of flames by varying the stretch rate. See **Link to the theory here**
 
-# Important settings
+# Burner configurations
 
-## Steady counterflow flame
+## Steady planar counterflow burner
 
 To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``'settings.csf'`` file.
 
@@ -55,7 +55,7 @@ This example is the same as the **case2**. A non-premixed counterflow flame of m
 
 In the above figure, a typical flame structure of the counterflow flame is depicted. It can be seen that the composition of fuel and oxidizer are on opposite boundaries. Furthermore, the peak concentration of one of the product species ($`\mathrm{CO}_\mathrm{2}`$) correlates with the highest temperature position. This region of high gradients indicates the location of the flame in the domain. 
 
-## Steady counterflow burner in a cylindrical domain
+## Steady cylindrical counterflow burner
 
 In this configuration, fuel and oxidizer streams are assumed to be injected from cylindrical nozzles. In contrast to the above-mentioned counterflow burner, the governing equations of the combustion system are solved in a cylindrical coordinate system. Therefore, in this case, the strain rate equation (derived from the momentum equation in the radial direction) also includes the additional effect of cylindrical geometry.
 
@@ -66,7 +66,7 @@ COUNTERFLOWCYL
 ```
 The rest of the boundary conditions remain identical to the ones specified for the counterflow burner mentioned in the previous case.
 
-## Steady opposed-jet flame
+## Steady opposed-jet burner
 
 In this configuration, plug flow type boundary conditions are employed. In other words, $`K\!=\!0`$ at the fuel and oxidizer boundaries. This flame configuration can be simulated using the option:
 ``` 
