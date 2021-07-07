@@ -19,4 +19,19 @@ s = \sum^{N_s}_{i=1}[s^0_i + \int \frac{c_{p,i}}{T}dT]Y_i - Rln\frac{p}{p^0} =  
 The last term on the RHS is based on thermodynamics stating that entropy changes with a change in pressure: $`s_i`$ is defined at ambient pressure (= 101325 [Pa]), and needs to be corrected for other pressures. It is common practice to use polynomial approximations for $`c_{v,i}`$, $`c_{p,i}`$, $`h_i`$ and $`s_i`$. Several polynomial definitions exist (amongst which the 7-coefficient and 9 coefficient NASA polynomials). In CHEM1D the 7-coefficient polynomial is used to reconstruct specific heats and (total) enthalpy of a single-species gas. For completeness, the 9-coefficient polynomials will also be presented.
 
 # NASA 7-coefficient polynomials
-For the specific heat at constant
+For the specific heat at constant volume ($`c_{v,i}`$) the following polynomial is to be used:
+```math
+c_{v,i} = (\frac{R}{M_i})[(a_{1,i}-1) + a_{2,i}T + a_{3,i}T^2 + a_{4,i}T^3 + a_{5,i}T^4]
+```
+For the specific heat at constant pressure ($`c_{p,i}`$) the following polynomial is to be used:
+```math
+c_{p,i} = (\frac{R}{M_i})[a_{1,i} + a_{2,i}T + a_{3,i}T^2 + a_{4,i}T^3 + a_{5,i}T^4]
+```
+Total enthalpy is constructed by the following polynomial, in which the
+```math
+h_i = (\frac{R}{M_i})[a_{1,i}T + \frac{a_{2,i}}{2}T^2 + \frac{a_{3,i}}{3}T^3 + \frac{a_{4,i}}{4}T^4 + \frac{a_{5,i}}{5}T^5 + a_{6,i}]
+```
+Finally, entropy is computed using expression:
+```math
+s_i = (\frac{R}{M_i})[a_{1,i}\mathrm{ln}T + a_{2,i}T + \frac{a_{3,i}}{2}T^2 + \frac{a_{4,i}}{3}T^3 + \frac{a_{5,i}}{4}T^4 + a_{7,i}]
+```
