@@ -69,4 +69,5 @@ TIMEDEPENDENT
 5
 ```
 This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output. 
+The following figure is typical igniting progress.
 ![ignition](uploads/2032365420e579269290384953509169/ignition.png)
