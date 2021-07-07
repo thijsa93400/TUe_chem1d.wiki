@@ -1,4 +1,4 @@
-`$D = C_d \frac{1}{2}\rho u^2$`
+
 ```math
  \frac{\partial\rho}{\partial t}+\frac{1}{\sigma}\frac{\partial\sigma\rho u}{\partial x} = -\rho K,
 ```
