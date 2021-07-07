@@ -57,9 +57,13 @@ In the above figure, a typical flame structure of the counterflow flame is depic
 
 ## Steady counterflow burner in a cylindrical domain
 
-In this configuration, fuel and oxidizer streams are assumed to be injected from cylindrical nozzles. In contrast to the above-mentioned counterflow burner, the governing equations of the combustion system are solved in a cylindrical coordinate system. 
+In this configuration, fuel and oxidizer streams are assumed to be injected from cylindrical nozzles. In contrast to the above-mentioned counterflow burner, the governing equations of the combustion system are solved in a cylindrical coordinate system. Therefore, in this case, the strain rate equation (derived from the momentum equation in the radial direction) also includes the additional effect of cylindrical geometry.
 
-
+This burner configuration can be simulated with the option:
+``` 
+[MODEL_FLAMETYPE]
+COUNTERFLOWCYL
+```
 
 ## Steady opposed-jet flame
 
