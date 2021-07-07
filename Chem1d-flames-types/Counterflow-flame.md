@@ -79,5 +79,7 @@ This number must be carefully selected as the intensively flame development arou
 ### Example 
 The following figure is typical igniting progress of $`n`$-dodecane.
 ![ignition](uploads/2032365420e579269290384953509169/ignition.png)
+
 *Example of an igniting counterflow flame*
+
 The arrow with a dashed-dotted line indicates the maximum temperature development during the combustion process. 
