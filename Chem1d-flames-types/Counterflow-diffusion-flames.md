@@ -62,7 +62,7 @@ In this configuration, plug flow type boundary conditions are employed. In other
 [MODEL_FLAMETYPE]
 OPPOSEDJETS
 ```
-For this type of configuration, the distance between the fuel and oxidizer nozzles is an important parameter that governs the strain rate. For example, the computational domain (in cm) can be specified through the following options:
+For this type of configuration, the distance between the fuel and oxidizer nozzle is an important parameter that governs the strain rate. For example, the computational domain (in cm) can be specified through the following options:
 ```
 [GRID_LEFTBOUNDARY]                    
 -0.625
