@@ -23,12 +23,19 @@ the typical contents of the job script file look like this:
 ```
 
 the first line makes the shell run the commands that follow
+
 2nd line specifies the number of nodes to be used
+
 3rd line specifies the number of processors to be used
+
 4th line specifies that the job should be run in the node which is located in the defined partition
+
 5th line specifies the name of the file in which the error will be written
+
 6th line specifies the name of the file in which the output of chem1d will be written
+
 7th line specifies the approximate time needed for the job
+
 the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed
 
 
