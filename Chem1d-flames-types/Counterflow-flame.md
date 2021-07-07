@@ -3,6 +3,8 @@ Counterflow flames, as the name suggests, are the flames formed during the encou
 Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit a predictable behavior.
 
 ![Jeroen-CF-Flame](uploads/491f6a185307b29914c663627cc003f2/Jeroen-CF-Flame.png)
+alt="{{ include.description }}">
+<figcaption>{{ include.description }}</figcaption>
 
 ## Important settings
 
