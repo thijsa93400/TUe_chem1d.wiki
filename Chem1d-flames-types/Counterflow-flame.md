@@ -1,5 +1,7 @@
-##Description
+\##Description
 
 important
 
-this is setting file
+\#Examples
+
+\#Important settings
