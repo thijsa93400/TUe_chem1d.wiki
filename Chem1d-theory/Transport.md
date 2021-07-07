@@ -27,7 +27,7 @@ The multicomponent transport model (_COMPLEX_) computes the diffusion coefficien
 \nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \overrightarrow{V_j} - \overrightarrow{V_i}\right )+ ...
 \end{equation}
 ```
-where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients.
+where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients and $`D_{i}^{T}`$ is the thermal diffusion coefficient.
 
 Solving the Stefan-Maxwell equations to find the diffusion fluxes is computationally expensive. Therefore, other approximations have been proposed.
 
