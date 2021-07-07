@@ -1,14 +1,15 @@
-In order to run chem1D in a supercomputer cluster we need provide a job script and then submit the job script (RunCHEM1D.run for example) with the following command:
+In order to run chem1D in a supercomputer cluster we need to provide a job script and then submit the job script (RunCHEM1D.run for example) with the following command:
 
-in the hpc cluster:
+in the HPC cluster:
 `sbatch RunCHEM1D.run`
 
 in the new cluster :
 `qsub RunCHEM1D.run`
 
-after submitting your job to the cluster, your job go to queue and will be started automatically as soon as it finds required computational resources from the supercomputer cluster.
-the typical contents of the job script file looks like this:
+after submitting your job to the cluster, your job goes to the queue and will be started automatically as soon as it finds required computational resources from the supercomputer cluster.
+the typical contents of the job script file look like this:
 
+```
 #!/usr/bin/bash
 
 #SBATCH --nodes=1
@@ -19,6 +20,7 @@ the typical contents of the job script file looks like this:
 #SBATCH --time=72:00:00
 
 ~/chem1D/chem1d/src/chem1d -d .
+```
 
 the first line makes the shell to run the commands that follow
 2nd line specifies the number of nodes to be used
