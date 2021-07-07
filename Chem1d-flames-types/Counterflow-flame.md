@@ -39,5 +39,7 @@ In the setup file, the option to specify $`a`$ is:
 ## Example
 This example is the same as the **case2**. A non-premixed counterflow flame of methane 
 
-![CounterFlowExample](uploads/89ce0e783c64e13be679108f592ad320/CounterFlowExample.png)*Example of a steady counterflow flame*
+![CounterFlowExample](uploads/ba359df9fd591f5309e362092146a990/CounterFlowExample.png)
+*Example of a steady counterflow flame*
+
 In the previous figure, the behavior of some of the most important variables is depicted. It can be seen that the composition of fuel and oxidizer is opposite, and that the highest concentration of one of the product species ($CO_2$) correlates with the highest temperature. This region of high gradients is where the flame is located in the domain. 
