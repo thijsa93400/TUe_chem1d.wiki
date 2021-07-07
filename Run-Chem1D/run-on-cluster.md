@@ -1,6 +1,6 @@
 In order to run chem1D in a supercomputer cluster we need provide a job script and then submit the job script (RunCHEM1D.run for example) with the following command:
 in the hpc cluster:
-sbatch RunCHEM1D.run
+`sbatch RunCHEM1D.run`
 
 in the new cluster :
 qsub RunCHEM1D.run
