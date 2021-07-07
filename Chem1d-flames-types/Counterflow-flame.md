@@ -60,11 +60,16 @@ For this type of configuration, the distance between the fuel and oxidizer nozzl
 [GRID_RIGHTBOUNDARY]                    
 0.625
 ```
-Since the plug flow boundary conditions are used, the inflow velocities of reactants need to be provided to close the problem. The inflow velocity (in cm/s) at the left-side boundary (generally fuel) can be specified using the option:
+Since the plug flow boundary conditions are used, the inflow velocities (hence the mass flux) of reactants need to be provided to close the problem. The inflow velocity (in cm/s) at the left-side boundary (generally fuel) can be specified using the option:
 ```
 [BOUNDARY_INLETVELOCITY]               
 19.0246 
 ```
+The velocity of the oxidizer is calculated by imposing the momentum balance through the expression:
+```math
+\rho_f u_f^2 = \rho_o u_o^2
+```
+where $`f`$ and $`o`$ subscripts indicate the conditions at the fuel and oxidizer boundaries, respectively.
 
 
 ## Igniting counterflow flame
