@@ -88,7 +88,7 @@ It must be noted that an igniting counterflow flame must use pure mixing (withou
 [MODEL_CHEMISTRY]
 FROZEN
 ```
-The solution shall be then used as the initialization of the igniting flame in another folder.
+The solution shall then be used as the initialization of the igniting flame in another folder.
 ### Step 2: the igniting flame solution
 The initialization file is declared by stating a name (e.g. yistart.dat) in "PREPROCESSING_STARTSOLUTIONFILE":
 ```
