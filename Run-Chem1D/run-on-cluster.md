@@ -22,22 +22,23 @@ the typical contents of the job script file look like this:
 ~/chem1D/chem1d/src/chem1d -d .
 ```
 
-the first line makes the shell to run the commands that follow
+the first line makes the shell run the commands that follow
 2nd line specifies the number of nodes to be used
 3rd line specifies the number of processors to be used
 4th line specifies that the job should be run in the node which is located in the defined partition
-5th line specifies the name of the file in which error will be written
-6th line specifies the name of the file in which output of chem1d will be written
+5th line specifies the name of the file in which the error will be written
+6th line specifies the name of the file in which the output of chem1d will be written
 7th line specifies the approximate time needed for the job
 the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed
 
 
 in new cluster :
 
-it is similar to hpc cluster but the lines start with #PBS
+it is similar to HPC cluster but the lines start with #PBS
 
 
 
+```
 #!/bin/bash
 #PBS -N TableLibICE
 #PBS -j oe
@@ -46,6 +47,7 @@ it is similar to hpc cluster but the lines start with #PBS
 #PBS -l mem=4gb
 
 ~/chem1D/chem1d/src/chem1d -d .
+```
 
 
 -N specifies the name of the job
