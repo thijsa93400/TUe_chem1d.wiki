@@ -82,6 +82,7 @@ The options in defualts.csf are:
 
 </details>
 <details><summary>Boundary</summary> 
+
 [BOUNDARY_MASSFLOW]: specifices the mass flow at the boundary, only for burner-stabilized flames.
 
 [BOUNDARY_INLETVELOCITY]: specifices the mass flow at the boundary, only for burner-stabilized flames.
@@ -111,6 +112,7 @@ The options in defualts.csf are:
 <details><summary>Grid</summary>
 
 [GRID_NUMBEROFPOINTS]: specifies the size of the mesh.
+
 [GRID_WEIGHT]: specifies the weight, by means of a value between 0 and 1, that a certain variable has in influencing the regridding operation. Higher value means higher importance.
 
 [GRID_SETTOZERO]:
