@@ -53,8 +53,14 @@ In this configuration, plug flow type boundary conditions are employed. In other
 [MODEL_FLAMETYPE]
 OPPOSEDJETS
 ```
-For this type of configuration, the distance between the fuel and oxidizer nozzles is an important parameter that governs the strain rate. 
-
+For this type of configuration, the distance between the fuel and oxidizer nozzles is an important parameter that governs the strain rate. For example, the computational domain (in cm) can be specified through the following options:
+```
+[GRID_LEFTBOUNDARY]                    
+-0.625
+[GRID_RIGHTBOUNDARY]                    
+0.625
+```
+Note that
 ## Igniting counterflow flame
 ### Step 1: the frozen solution
 It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
