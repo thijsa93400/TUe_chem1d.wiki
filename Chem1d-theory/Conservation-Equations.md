@@ -1,8 +1,12 @@
 
 ## General conservation
 ```math
- \frac{\partial\rho}{\partial t}+\frac{\partial\rho u}{\partial x} = 0,
+ \frac{\partial\rho}{\partial t}+\frac{\partial\rho u_i}{\partial x_i} = 0,
 ```
+```math
+\frac{\partial\rho Y_k}{\partial t}+\frac{\partial\rho u_i Y_k}{\partial x_i} = \frac{\partial}{\partial x_i} \left( \rho\overrightarrow{V}_{k,i} Y_k\right) +\dot{\omega}_k
+```
+
 
 ## Conservation in CHEM1D (flamelet equations)
 The governing equations here are only solved along x-direction. 
