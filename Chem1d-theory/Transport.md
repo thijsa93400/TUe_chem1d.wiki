@@ -3,17 +3,17 @@
 For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model. In Chem1d, the transport model can be defined using the option ```[MODEL_TRANSPORT]```.
 
 ## Multicomponent transport model
-The species diffusion velocity $`\overrightarrow{V_i}`$ is modeled by:
+The species diffusion velocity $`\vec{V_i}`$ is modeled by:
 ```math 
 \begin{equation}
-\overrightarrow{V_i}=\frac{1}{X_i\overline{M}}\sum_{j=1}^{N_s}M_j\mathcal{D}_{ij}\overrightarrow{d_i}-\frac{D_i^T}{\rho Y_iT}\nabla T
+\vec{V_i}=\frac{1}{X_i\overline{M}}\sum_{j=1}^{N_s}M_j\mathcal{D}_{ij}\vec{d_i}-\frac{D_i^T}{\rho Y_iT}\nabla T
 \end{equation}
 ```
 
 with:
 ```math 
 \begin{equation}
-\overrightarrow{d_j}=\nabla X_j+\left ( X_j - Y_j \right )\frac{1}{p}\nabla p = \nabla X_j+ X_j \left ( 1 - \frac{M_j}{\overline{M}} \right )\nabla~\textup{ln}~p
+\vec{d_j}=\nabla X_j+\left ( X_j - Y_j \right )\frac{1}{p}\nabla p = \nabla X_j+ X_j \left ( 1 - \frac{M_j}{\overline{M}} \right )\nabla~\textup{ln}~p
 \end{equation}
 ```
 
@@ -24,7 +24,7 @@ Since the pressure gradients are very small in low-Mach number flames, the last 
 The multicomponent transport model (_COMPLEX_) computes the diffusion coefficients $`\mathcal{D}_{ij}`$ and $`D_{i}^{T}`$ using the Stefan-Maxwell equation: 
 ```math 
 \begin{equation}
-\nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \overrightarrow{V_j} - \overrightarrow{V_i}\right )+ ...
+\nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \vec{V_j} - \vec{V_i}\right )+ ...
 \end{equation}
 ```
 where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients and $`D_{i}^{T}`$ is the thermal diffusion coefficient.
@@ -35,7 +35,7 @@ Solving the Stefan-Maxwell equations to find the diffusion fluxes is computation
 The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-species approximation diffusion fluxes:
 ```math 
 \begin{equation}
-\overrightarrow{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
+\vec{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
 \end{equation}
 ```
 The mixture-averaged diffusion coefficient $`D_{im}`$ describes the diffusivity of the species in the mixture and is given by:
@@ -71,7 +71,7 @@ A further simplification of the transport model can be realized by using a const
 approximation (_LEWIS_). The mass diffusion is then given by:
 ```math 
 \begin{equation}
-V_i = -\frac{D_{im}}{Y_i}\nabla Y_i
+\vec{V_i} = -\frac{D_{im}}{Y_i}\nabla Y_i
 \end{equation}
 ```
 
