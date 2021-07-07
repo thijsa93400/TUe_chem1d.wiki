@@ -156,4 +156,6 @@ all i). The Lewis numbers can be set to one for certain species by simply removi
 Lewis number file. If chem1d doesn’t find a species name in that file, it assumes a unity Lewis
 number for that species. So, if you create an empty Lewis number file, the Lewis numbers of
 all species will be set to one.
-## Initial guess
+## Initial solution
+
+[PREPROCESSING_STARTSOLUTIONFILE] 
