@@ -7,7 +7,14 @@ The species diffusion velocity is modeled by:
 \end{equation}
 ```
 
-with _d_{j}_
+with:
+```math 
+\begin{equation}
+\overrightarrow{d_j}=\nabla X_j+\left ( X_j - Y_j \right )\frac{1}{p}\nabla p = \nabla X_j+ X_j \left ( 1 - \frac{M_j}{\overline{M}} \right )\nabla~\textup{ln}~p
+\end{equation}
+```
+
+Equation *(2)*
 ## Multicomponent transport model
 The multicomponent transport model (_COMPLEX_) solves the Stefan-Maxwell equations
 
