@@ -64,6 +64,7 @@ This burner configuration can be simulated with the option:
 [MODEL_FLAMETYPE]
 COUNTERFLOWCYL
 ```
+The rest of the boundary conditions remain identical to the ones specified for the counterflow burner mentioned in the previous case.
 
 ## Steady opposed-jet flame
 
