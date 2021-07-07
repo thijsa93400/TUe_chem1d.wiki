@@ -1,1 +1,1 @@
-$D = C_d \frac{1}{2}\rho u^2$
+`$D = C_d \frac{1}{2}\rho u^2$`
