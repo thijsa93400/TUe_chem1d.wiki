@@ -7,7 +7,7 @@
 \frac{\partial\rho Y_i}{\partial t}+\frac{\partial}{\partial x_k}  \left(\rho (u_k  +  \overrightarrow{V}_{i,k}) Y_i\right) = \dot{\omega}_i
 ```
 ```math
- \frac{\partial\rho h}{\partial t}+\frac{\partial\rho u_k h_k}{\partial x_k} = \frac{\partial p}{\partial t}-\frac{\partial q_k}{\partial x_k} + \frac{\partial}{\partial x_k}\left(\tau_{ik} u_k\right),
+ \frac{\partial\rho h}{\partial t}+\frac{\partial\rho u_k h_k}{\partial x_k} = \frac{\partial p}{\partial t}-\frac{\partial \overrightarrow{q}_k}{\partial x_k} + \frac{\partial}{\partial x_k}\left(\tau_{ik} u_k\right),
 ```
 ```
 
