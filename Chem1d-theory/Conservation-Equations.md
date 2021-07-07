@@ -9,8 +9,6 @@
 ```math
  \frac{\partial\rho h}{\partial t}+\frac{\partial\rho u_k h_k}{\partial x_k} = \frac{\partial p}{\partial t}-\frac{\partial \vec{q}_k}{\partial x_k} + \frac{\partial}{\partial x_k}\left(\vec{\vec{\tau}}_{ik} u_k\right),
 ```
-```
-
 
 ## Conservation in CHEM1D (flamelet equations)
 The governing equations here are only solved along x-direction. 
