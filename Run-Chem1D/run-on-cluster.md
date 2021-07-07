@@ -36,9 +36,9 @@ the first line makes the shell run the commands that follow
 
 7th line specifies the approximate time needed for the job
 
-the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed.
+the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed (if the script is located in the same directory where chem1d input files are present, this directory will be the current directory, denoted by dot `.`)
 
-In addition, in order to request a specified amount of memory we use following syntax:
+In addition, in order to request a specified amount of memory we use the following syntax:
 
 `#SBATCH --mem=2G           # total memory per node`
 
