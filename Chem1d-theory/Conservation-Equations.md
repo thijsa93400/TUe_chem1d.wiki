@@ -1,5 +1,4 @@
 
-# Governing equations
 ## General conservation
 
 ## Conservation in CHEM1D (flamelet equations)
