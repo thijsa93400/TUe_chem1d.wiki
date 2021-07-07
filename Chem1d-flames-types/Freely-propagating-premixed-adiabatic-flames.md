@@ -12,3 +12,5 @@ STATIONARY
 Temp -50
 ```
 `[GRID_FIXEDPOINT]` defines the variable and the value at _x=0_. When a negative number is used for this option, the value at _x=0_ will be higher than the inlet value by the value specified and if the value is positive then the absolute value will be selected at _x=0_.
+
+![Adibatic Free Flame](uploads/Free_flame_H2.png)

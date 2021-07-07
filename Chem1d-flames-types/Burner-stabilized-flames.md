@@ -1,0 +1,1 @@
+Premixed flat flames are often stabilized on porous or perforated plate burners. 
