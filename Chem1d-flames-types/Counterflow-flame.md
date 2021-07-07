@@ -9,7 +9,7 @@ One question that might arise from the Figure is, _how can this multidimensional
 
 ## Important settings
 
-To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the 'settings.csf' file.
+To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``settings.csf`` file.
 
 The counterflow flame with potential flow boundary conditions is denoted as: 
 ``` 
@@ -29,13 +29,13 @@ The mixture fraction is calculated following the definition given by Bilger (_cf
 
 To account for the multidimensional effects, in the unidimensional configuration of counterflow diffusion flame, a transport equation is solved for the strain rate field $`K`$. This differential equation for strain rate is essentially derived from the momentum equation in the transverse direction. Therefore, to define the boundary conditions for $`K`$, in the counterflow burner, the applied strain rate ($`a`$) is specified at the oxidizer side boundary through a potential flow approximation. The applied strain rate $`a`$ refers to the local velocity gradient at the oxidizer boundary as: 
 ```math
-a=-\frac{\partial u}{\partial x}\rvert_{ox}=\frac{\partial v}{\partial y}\rvert_{ox}
+a=-\frac{\partial u}{\partial x}|_{ox}=-\frac{\partial u}{\partial y}|_{ox}
 ```
 In the setup file, the option to specify $`a`$ is: 
 ```
 [STRAINANDCURVATURE_STRAIN]          
 120
-``` 
+```
 ## Example
 This example is the same as the **case2**. A non-premixed counterflow flame of methane 
 
@@ -43,3 +43,30 @@ This example is the same as the **case2**. A non-premixed counterflow flame of m
 *Example of a steady counterflow flame*
 
 In the previous figure, the behavior of some of the most important variables is depicted. It can be seen that the composition of fuel and oxidizer is opposite, and that the highest concentration of one of the product species ($CO_2$) correlates with the highest temperature. This region of high gradients is where the flame is located in the domain. 
+
+## Igniting couterflow flame
+# Step 1: the frozen solution
+It must be noted that an igniting counterflow flame must use pure mixing (without any reaction) as the initialization. In order to obtain the inert mixing, chemical reactions are first artificially turned off by declaring "FROZEN" as the flame type:
+```
+[MODEL_CHEMISTRY]
+FROZEN
+```
+The solution shall be then used as the initialization of the igniting flame in another folder.
+# Step 2: the igniting flame solution
+The initialization file is declared by stating a name (e.g. yistart.dat) in "PREPROCESSING_STARTSOLUTIONFILE":
+```
+[PREPROCESSING_STARTSOLUTIONFILE]
+yistart.dat
+```
+The transient governing equations are solved by specifying the following in ``settings.csf``:
+```
+[MODEL_SIMULATIONTYPE]
+TIMEDEPENDENT
+```
+"TIMESTEPPER_OUTPUTSTEP" is used to declare the frequency of outputting time instances:
+```
+[TIMESTEPPER_OUTPUTSTEP]
+5
+```
+This number must be carefully selected as the intensively flame development around the ignition delay time shall be captured by the output. 
+![ignition](uploads/2032365420e579269290384953509169/ignition.png)
