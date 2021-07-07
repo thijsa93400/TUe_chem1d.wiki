@@ -125,7 +125,7 @@ The stress tensor $`\vec{\vec{\tau}}`$ is modeled the same as for a single-compo
 
 ```math
 \begin{equation}
-\vec{\vec{\tau}}=-\eta\left [ \left ( \nabla\vec{v} \right )+\left ( \nabla\vec{v} \right )^T \right ]+\left ( \frac{2}{3}\eta-\kappa \right )\left ( \nabla\dot\vec{v} \right )\vec{\vec{I}}
+\vec{\tau}=-\eta\left [ \left ( \nabla\vec{v} \right )+\left ( \nabla\vec{v} \right )^T \right ]+\left ( \frac{2}{3}\eta-\kappa \right )\left ( \nabla\dot\vec{v} \right )\vec{I}
 \end{equation}
 ```
 
