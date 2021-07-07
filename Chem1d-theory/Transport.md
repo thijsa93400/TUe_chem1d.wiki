@@ -14,7 +14,9 @@ with:
 \end{equation}
 ```
 
-Equation *(2)*
+The first term of Eq. *(1)* (REFERENCE MISSING) shows that diffusion of mass is caused by a concentration gradient and a pressure gradient. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
+
+Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) is usually neglected
 ## Multicomponent transport model
 The multicomponent transport model (_COMPLEX_) solves the Stefan-Maxwell equations
 
