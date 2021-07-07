@@ -1,6 +1,6 @@
 # Counter Flow Flames Description
 Counterflow flames, as the name suggests, are the flames formed during the encounter of two opposite jets, which can be mixed or non-premixed. 
-Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential for fundamental studies as they exhibit predictable behavior.
+Due to the nature of the flow, a flame will form in between the two jets as they bend in orthogonal directions, which causes the flow (and thus the flame) to stretch. These flames are essential are used for fundamental studies as they exhibit predictable behavior.
 
 ![Jeroen-CF-Flame](uploads/491f6a185307b29914c663627cc003f2/Jeroen-CF-Flame.png)
 *Schematic overview of the premixed counterflow configuration. The gray regions indicate the flame fronts. The curved lines indicate the flow direction. Source: J. van Oijen (2002)*
@@ -13,7 +13,7 @@ One question that might arise from the Figure is, _how can this multidimensional
 
 To set up a counterflow diffusion flame in CHEM1D, the following options need to be included in the ``'settings.csf'`` file.
 
-For steady-state simulations are setup using the option: 
+For steady-state simulations are set up using the option: 
 ``` 
 [MODEL_SIMULATIONTYPE]                 
 STATIONARY
@@ -44,6 +44,9 @@ In the setup file, the option to specify $`a`$ is:
 [STRAINANDCURVATURE_STRAIN]          
 120
 ```
+In this configuration, flame stagnation plane (position at which $`u\!=\!0`$) is fixed at $`x\!=\!0`$. Therefore, the domain dimensions do not carry any physical meaning. However, the domain should be sufficiently large to capture the flame structure without the interference of boundaries.
+
+
 ### Example
 This example is the same as the **case2**. A non-premixed counterflow flame of methane 
 
