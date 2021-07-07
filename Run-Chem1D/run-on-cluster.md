@@ -58,7 +58,10 @@ it is similar to the HPC cluster but the lines start with #PBS
 
 
 -N specifies the name of the job
+
 `-j oe` is usd to ask both of error and output file to be written
+
 `#PBS -l nodes=1:ppn=1`   is used to specify how many nodes and processors are needed 
+
 `#PBS -l walltime=44:00:00` specifies the approximate time needed for the job
 
