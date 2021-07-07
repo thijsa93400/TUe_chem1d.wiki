@@ -90,7 +90,7 @@ The Lewis numbers are computed using the local Fickian diffusion flux $`J_i^F`$,
 Le_i = -\frac{\nabla Y_i}{J_i^F}\frac{\lambda}{c_p}
 \end{equation}
 ```
-In this equation, $`Le_i`$ varies spatially. The spatial average of the local $`Le_i`$ weighted with the diffusion flux gives the constant Lewis numbers. 
+In Eq. (11), $`Le_i`$ varies spatially. The spatial average of the local $`Le_i`$ weighted with the diffusion flux gives the constant Lewis numbers. 
 
 The computation of the species conductivity and viscosity is avoided by using the following functions:
 ```math 
