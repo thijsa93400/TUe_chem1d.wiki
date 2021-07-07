@@ -27,7 +27,7 @@ The mixture fraction is calculated following the definition given by Bilger (_cf
 1.000      0.000
 ```
 
-To account for the multidimensional effects, in the unidimensional configuration of counterflow diffusion flame, a transport equation is solved for the strain rate field $`K`$. This differential equation for strain rate is essentially derived from the momentum equation in the transverse direction. Therefore, to define the boundary conditions for $`K`$, in the counterflow burner, the applied strain rate ($`a`$) is specified at the oxidizer side boundary through a potential flow approximation. The applied strain rate refers to the local velocity gradient at the oxidizer boundary as: 
+To account for the multidimensional effects, in the unidimensional configuration of counterflow diffusion flame, a transport equation is solved for the strain rate field $`K`$. This differential equation for strain rate is essentially derived from the momentum equation in the transverse direction. Therefore, to define the boundary conditions for $`K`$, in the counterflow burner, the applied strain rate ($`a`$) is specified at the oxidizer side boundary through a potential flow approximation. The applied strain rate $`a`$ refers to the local velocity gradient at the oxidizer boundary as: 
 ```math
 a=-\frac{\partial u}{\partial x}|_{ox}=-\frac{\partial u}{\partial y}|_{ox}
 ```
