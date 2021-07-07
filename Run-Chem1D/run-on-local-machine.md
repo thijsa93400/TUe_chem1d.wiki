@@ -3,15 +3,13 @@ Any Chem1d simulation requires the following input files
 [[_TOC_]]
 
 ## defaults.csf
-defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. 
-
-## settings.csf
-It is structured like: 
+defaults.csf contains all the default input settings for the simulation. Users are not advised to change settings here. Instead, adapt settings in [settings.csf](#settings.csf) is a better choice. \
+The options in defualts.csf are: 
 <details><summary>Solver</summary>
 
 [SOLVER_CONVERGENCE]: convergence criteria.
 
-[SOLVER_MAXIMUMITERATIONS]: if the convergence criteria is not met, the solver will stop after this number of iterations.
+[SOLVER_MAXIMUMITERATIONS]: if the convergence criteria are not met, the solver will stop after this number of iterations.
 
 [SOLVER_DIFFERENTIALSCHEME]: numerical scheme for the derivatives.
 
@@ -126,9 +124,36 @@ It is structured like:
 
 [STRAINANDCURVATURE_FILE]: specifies the name of the file that contains the stretch input data.
 
-
 </details>
-## chemical mechanism
 
+## settings.csf
+The entries of settings are the same as that in [defaults.csf](#defaults.csf). The settings will be overwritten if specified. Usually, the frequent use settings can be changed here. For example, 
+- [MODEL_SIMULATIONTYPE]
+- [GRID_LEFTBOUNDARY]
+- [GRID_RIGHTBOUNDARY] 
+- [GASMIXTURE_FUELCOMPOSITION]
+- [BOUNDARY_INLETTEMPERATURE] 
+- [STRAINANDCURVATURE_STRAIN]
+- [MODEL_CHEMISTRY]
+
+## chemical mechanism
+The chemical mechanism file contains information about species and the coefficients to calculate reactions rate, thermophysical properties, and transport properties.
+The mechanism file should be converted using [Trot](https://gitlab.tue.nl/van-oijen/chem1d/-/wikis/tools/Trot) first. Chem1d does not support the native Chemkin format.
 ## Lewis number
+In chem1d, diffusion of species is by default modeled by using mixture-averaged diffusion
+coefficients. We want to know what the effect is of assuming constant Lewis numbers. In
+order to do that we first have to determine the Lewis numbers. This is done by the code. It
+fits constant values to the mixture-averaged ones, which vary with x. Run chem1d with the
+output option LEWIS at [POSTPROCESSING OUTPUTFILES] in defaults.csf turned ON. A file
+lewis.dat will be written which contains the Lewis numbers. 
+
+Now we can use these Lewis numbers by changing the transport model option [MODEL
+TRANSPORT] to LEWIS. Make sure that the name of the Lewis number file is set correctly
+to lewis.dat at [LEWIS TRANSPORTFILE]. 
+
+In many theoretical and numerical models, unity Lewis numbers are assumed (Lei = 1 for
+all i). The Lewis numbers can be set to one for certain species by simply removing them from the
+Lewis number file. If chem1d doesn’t find a species name in that file, it assumes a unity Lewis
+number for that species. So, if you create an empty Lewis number file, the Lewis numbers of
+all species will be set to one.
 ## Initial guess
