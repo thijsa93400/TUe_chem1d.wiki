@@ -1,4 +1,4 @@
-In order to run chem1D in a supercomputer cluster we need to provide a job script and then submit the job script (RunCHEM1D.run for example) with the following command:
+In order to run chem1D in a supercomputer cluster we need to provide a job script and then submit the job script (RunCHEM1D.run for example) with the following command to be run on the cluster:
 
 in the HPC cluster:
 `sbatch RunCHEM1D.run`
@@ -36,7 +36,14 @@ the first line makes the shell run the commands that follow
 
 7th line specifies the approximate time needed for the job
 
-the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed
+the last specifies the path of bin (binary executable) file of chem1d and the directory where chem1d needs to be executed (if the script is located in the same directory where chem1d input files are present, this directory will be the current directory, denoted by dot `.`)
+
+In addition, in order to request a specified amount of memory we use the following syntax:
+
+`#SBATCH --mem=2G           # total memory per node`
+
+`#SBATCH --mem-per-cpu=2G   # memory per cpu-core`
+
 
 
 in the new cluster :
@@ -48,7 +55,8 @@ it is similar to the HPC cluster but the lines start with #PBS
 ```
 #!/bin/bash
 #PBS -N TableLibICE
-#PBS -j oe
+#PBS -o outputFileName
+#PBS -e errorFileName
 #PBS -l nodes=1:ppn=1
 #PBS -l walltime=6:00:00
 #PBS -l mem=4gb
@@ -59,9 +67,14 @@ it is similar to the HPC cluster but the lines start with #PBS
 
 -N specifies the name of the job
 
-`-j oe` is usd to ask both of error and output file to be written
+`-o outputFileName` specifies that outputs of chem1d have to be written to outputFileName (optional file name)
+
+`-e errorFileName` specifies that error outputs of chem1d have to be written to errorFileName(optional file name)
 
 `#PBS -l nodes=1:ppn=1`   is used to specify how many nodes and processors are needed 
 
 `#PBS -l walltime=44:00:00` specifies the approximate time needed for the job
 
+`#PBS -l mem=4gb` specifies how much memory (in total) the job required
+
+`#PBS -l pmem=2gb` specifies how much memory (per core) the job required
