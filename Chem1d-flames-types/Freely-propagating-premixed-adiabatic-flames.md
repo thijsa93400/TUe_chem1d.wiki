@@ -18,6 +18,6 @@ Temp -50
 For adiabatic flames the domain must be long enough such that there is sufficient length for 
 
 <figure>
-<div style="text-align:center"><img src="../uploads/Free_flame_H2.png" style="width:75%"/>
-<figcaption align = "center" style="width:75%"><i>Fig.1 : An example for adiabatic freely propagating premixed flames. Here a hydrogen flame of equivalence ratio of 1.4 with inlet temperature 300K is shown.</b></figcaption>
+<div style="text-align:center"><img src="../uploads/Free_flame_H2.png" style="width:100%"/>
+<figcaption align = "center" style="width:100%"><i>Fig.1 : An example for adiabatic freely propagating premixed flames. Here a hydrogen flame of equivalence ratio of 1.4 with inlet temperature 300K is shown.</b></figcaption>
 </figure>
