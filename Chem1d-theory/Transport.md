@@ -129,4 +129,4 @@ The stress tensor $`\vec{\vec{\tau}}`$ is modeled the same as for a single-compo
 \end{equation}
 ```
 
-with $`\eta`$ the dynamic viscosity of the mixture and \vec{v} is the velocity vector. The bulk viscosity coefficient $`\kappa`$ is neglected. 
+with $`\eta`$ the dynamic viscosity of the mixture and $`\vec{v}`$ is the velocity vector. The bulk viscosity coefficient $`\kappa`$ is neglected. 
