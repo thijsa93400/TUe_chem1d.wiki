@@ -44,7 +44,9 @@ In addition, in order to request a specified amount of memory we use the followi
 
 `#SBATCH --mem-per-cpu=2G   # memory per cpu-core`
 
+one other useful command for defining which Node we want to submit a job to:
 
+`#SBATCH --nodelist=nodename`
 
 in the new cluster :
 
