@@ -2,37 +2,55 @@
 
 For calculating transport properties, different models are available: multicomponent, mixture averaged and constant Lewis numbers. Chem1d also has the option to use a combination of the mixture averaged model and the constant Lewis numbers model. In Chem1d, the transport model can be defined using the option ```[MODEL_TRANSPORT]```.
 
-## Multicomponent transport model
+## Multicomponent transport model (_COMPLEX_)
+The Stefan-Maxwell equations are used in the model to describe diffusion in a multicomponent system.
+```math 
+\begin{equation}
+\nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \vec{V_j} - \vec{V_i}\right )+ ...
+\end{equation}
+```
+where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients.
+
 The species diffusion velocity $`\vec{V_i}`$ is modeled by:
 ```math 
 \begin{equation}
 \vec{V_i}=\frac{1}{X_i\overline{M}}\sum_{j=1}^{N_s}M_j\mathcal{D}_{ij}\vec{d_i}-\frac{D_i^T}{\rho Y_iT}\nabla T
 \end{equation}
 ```
-
 with:
 ```math 
 \begin{equation}
 \vec{d_j}=\nabla X_j+\left ( X_j - Y_j \right )\frac{1}{p}\nabla p = \nabla X_j+ X_j \left ( 1 - \frac{M_j}{\overline{M}} \right )\nabla~\textup{ln}~p
 \end{equation}
 ```
+where $`\mathcal{D}_{i}^{T}`$ is the thermal diffusion coefficient (**).
 
-Equations (1) and (2) show that diffusion of mass is caused by a by concentration gradients, temperature gradients and pressure gradients. The second term is the second-order Soret diffusion in the presence of a temperature gradient. 
+Equations (2) and (3) show that diffusion of mass is caused by concentration gradients, temperature gradients and pressure gradients. The second term of Eq. (2) is the second-order Soret diffusion in the presence of a temperature gradient. 
 
-Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (2) is usually neglected. 
+Since the pressure gradients are very small in low-Mach number flames, the last term in Eq. (3) is usually neglected. 
 
-The multicomponent transport model (_COMPLEX_) computes the diffusion coefficients $`\mathcal{D}_{ij}`$ and $`D_{i}^{T}`$ using the Stefan-Maxwell equation: 
+The binary diffusion coefficients $`\mathcal{D}_{ij}`$ depend on temperature and pressure: 
 ```math 
 \begin{equation}
-\nabla X_i = \sum_{j=1}^{N_s}\frac{X_iX_j}{\mathcal{D}_{ij}}\left ( \vec{V_j} - \vec{V_i}\right )+ ...
+\mathcal{D}_{ij} = \frac{3}{16}\frac{\sqrt{2\pi k_{B} T^{3} /m_{ij}}}{p \pi \sigma_{ij}^{2} \Omega^{(1,1)*}}
 \end{equation}
 ```
-where $`\mathcal{D}_{ij}`$ are the binary diffusion coefficients and $`D_{i}^{T}`$ is the thermal diffusion coefficient.
+Here, $`m_{ij}=\frac{m_i m_j}{mi + m_j}`$ is the reduced molecular mass for a species pair $`(i,j)`$ and $`\sigma_{ij}`$ is the reduced collision diameter. 
 
-Solving the Stefan-Maxwell equations to find the diffusion fluxes is computationally expensive. Therefore, other approximations have been proposed.
+The pure species viscosities is given by Equation (5):
+```math 
+\begin{equation}
+\eta_j = \frac{5}{16}\frac{\sqrt{\pi\eta_{j}k_{B}T}}{\pi\sigma_{j}^{2}\Omega^{(2,2)*}}
+\end{equation}
+```
+where $`\sigma_{j}`$ is the Leonard-Jones collision diameter, $`m_{j}`$ is the molecular mass, and $`k_{B}`$ is the Boltzmann constant. The collision integral $`\Omega^{(2,2)*}`$ depends on the reduced temperature and the reduced dipole moment (**). 
 
-## Mixture averaged transport model
-The mixture averaged transport model (_MIXTUREAVERAGED_) employs the trace-species approximation diffusion fluxes:
+Solving the Stefan-Maxwell equations to find the diffusion fluxes is computationally expensive. Therefore, other approximations have been proposed, such as the mixture averaged model. 
+
+(**) For a more detailed description of these calculations, please refer to the Chemkin transport manual https://www3.nd.edu/~powers/ame.60636/transport.pdf
+
+## Mixture averaged transport model (_MIXTUREAVERAGED_)
+The mixture averaged transport model employs the trace-species approximation diffusion fluxes:
 ```math 
 \begin{equation}
 \vec{V_i}=-\frac{D_{im}}{X_i}\nabla X_i
@@ -66,9 +84,8 @@ where
 \end{equation}
 ```
 
-## Constant Lewis numbers
-A further simplification of the transport model can be realized by using a constant Lewis number
-approximation (_LEWIS_). The mass diffusion is then given by:
+## Constant Lewis numbers (_LEWIS_)
+A further simplification of the transport model can be realized by using a constant Lewis number approximation. The mass diffusion is then given by:
 ```math 
 \begin{equation}
 \vec{V_i} = -\frac{D_{im}}{Y_i}\nabla Y_i
@@ -90,7 +107,7 @@ The Lewis numbers are computed using the local Fickian diffusion flux $`J_i^F`$,
 Le_i = -\frac{\nabla Y_i}{J_i^F}\frac{\lambda}{c_p}
 \end{equation}
 ```
-In Eq. (11), $`Le_i`$ varies spatially. The spatial average of the local $`Le_i`$ weighted with the diffusion flux gives the constant Lewis numbers. 
+In Eq. (13), $`Le_i`$ varies spatially. The spatial average of the local $`Le_i`$ weighted with the diffusion flux gives the constant Lewis numbers. 
 
 The computation of the species conductivity and viscosity is avoided by using the following functions:
 ```math 
@@ -106,7 +123,7 @@ The computation of the species conductivity and viscosity is avoided by using th
 which are fitted to values computed with more accurate models discussed previously (this can be done with the postprocessing script named _fittransport.m_). The values of the conductivity and viscosity coefficients can be changed in Chem1d using the option ```[LEWIS_LAMBDACP]``` and ```[LEWIS_ETACP]```, respectively.
 
 ## Mixture averaged and constant Lewis numbers combined
-Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity, according to Equations (6) and (7) and the Fickian diffusion flux to compute the diffusion coefficient, according to Equations (10) and (11). 
+Chem1d has the option to combine the mixture averaged model with the constant Lewis numbers model (_MIXLEWIS_). This option uses the mixture averaged approach to compute the mixture conductivity and viscosity, according to Equations (8) and (9) and the Fickian diffusion flux to compute the diffusion coefficient, according to Equations (12) and (13). 
 
 # Heat flux
 
@@ -116,7 +133,7 @@ The heat flux is modeled by:
 \vec{q} = - \lambda\nabla T + \sum_{i=1}^{N_s}h_i\rho Y_i \vec{V}_i-RT\sum_{i=1}^{N}\frac{D_i^T}{X_iM_i}\vec{d}_j
 \end{equation}
 ```
-The first term in Eq. (14) represents the well-known conduction heat transfer in the presence of a temperature gradient. The second term accounts for the heat flux through mass diffusion due to the different heat content of the various species. When the specific heats of all species are the same, this term is zero. The last term is the second-order heat flux due to the diffusion of mass, the Dufour effect.
+The first term in Eq. (16) represents the well-known conduction heat transfer in the presence of a temperature gradient. The second term accounts for the heat flux through mass diffusion due to the different heat content of the various species. When the specific heats of all species are the same, this term is zero. The last term is the second-order heat flux due to the diffusion of mass, the Dufour effect.
 
 # Viscous forces
 In counterflow flames, it is important to take into account viscous forces. 
@@ -129,4 +146,4 @@ The stress tensor $`\vec{\vec{\tau}}`$ is modeled the same as for a single-compo
 \end{equation}
 ```
 
-with $`\eta`$ the dynamic viscosity of the mixture and $`\vec{v}`$ is the velocity vector. The bulk viscosity coefficient $`\kappa`$ is neglected. 
+with $`\eta`$ the dynamic viscosity of the mixture and $`\vec{v}`$ is the velocity vector. The bulk viscosity coefficient $`\kappa`$ is neglected.
