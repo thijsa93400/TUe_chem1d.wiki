@@ -40,7 +40,7 @@ To account for the multidimensional effects, in the unidimensional configuration
 a=-\frac{\partial u}{\partial x}\rvert_{o}=\frac{\partial v}{\partial y}\rvert_{o}
 $$ --> 
 
-<div align="center"><img style="background: white;" src="https://render.githubusercontent.com/render/math?math=a%3D-%5Cfrac%7B%5Cpartial%20u%7D%7B%5Cpartial%20x%7D%5Crvert_%7Bo%7D%3D%5Cfrac%7B%5Cpartial%20v%7D%7B%5Cpartial%20y%7D%5Crvert_%7Bo%7D"></div>
+<div align="center"><img style="background: white;" src="https://latex.codecogs.com/svg.latex?a%3D-%5Cfrac%7B%5Cpartial%20u%7D%7B%5Cpartial%20x%7D%5Crvert_%7Bo%7D%3D%5Cfrac%7B%5Cpartial%20v%7D%7B%5Cpartial%20y%7D%5Crvert_%7Bo%7D"></div>
 In the setup file, the option to specify $`a`$ is: 
 ```
 [STRAINANDCURVATURE_STRAIN]          
